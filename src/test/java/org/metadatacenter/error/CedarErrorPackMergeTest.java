@@ -75,4 +75,23 @@ class CedarErrorPackMergeTest {
     assertSame(sourceException, pack.getSourceException());
     assertSame(EARLIER, pack.getOperation());
   }
+
+  @Test
+  void aCopyCarriesEveryPartOfThePackAndOwnsItsMaps() {
+    Exception cause = new IllegalStateException("earlier");
+    CedarErrorPack original = earlierPack(cause);
+
+    CedarErrorPack copy = new CedarErrorPack(original);
+    original.parameter("p2", "later").object("o2", "later").entity("e2", "later");
+
+    assertEquals(CedarErrorReasonKey.SYSTEM_FOLDER, copy.getErrorReasonKey());
+    assertEquals("earlier", copy.getMessage());
+    assertEquals(Map.of("p", "earlier"), copy.getParameters());
+    assertEquals(Map.of("o", "earlier"), copy.getObjects());
+    assertEquals(Map.of("e", "earlier"), copy.getEntities());
+    assertEquals(CedarSuggestedAction.LOGOUT, copy.getSuggestedAction());
+    assertSame(cause, copy.getOriginalException());
+    assertSame(original.getSourceException(), copy.getSourceException());
+    assertSame(EARLIER, copy.getOperation());
+  }
 }
