@@ -102,6 +102,11 @@ public class CurrentUserResourcePermissions {
     return capabilities.contains(ResourceCapability.CREATE_IN_FOLDER);
   }
 
+  /**
+   * Whether the user may add to and change the resource's contents. An owner and a manager may, even on a
+   * protected folder such as root, a system folder or a user's home folder, where the policy still withholds
+   * deletion and grant management. {@link #isCanDelete()} and {@link #isCanShare()} report those separately.
+   */
   public boolean isCanWrite() {
     return owner || role == ResourceRole.MANAGER
         || capabilities.contains(ResourceCapability.UPDATE_RESOURCE)
