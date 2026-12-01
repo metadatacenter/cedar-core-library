@@ -16,6 +16,7 @@ import org.metadatacenter.server.security.model.auth.CedarNodePermissionsWithExt
 import org.metadatacenter.server.security.model.auth.CedarNodeUserPermission;
 import org.metadatacenter.server.security.model.auth.CurrentUserResourcePermissions;
 import org.metadatacenter.server.security.model.auth.NodeSharePermission;
+import org.metadatacenter.id.CedarFolderId;
 import org.metadatacenter.model.CedarResourceType;
 import org.metadatacenter.server.security.model.permission.resource.ResourceAction;
 import org.metadatacenter.server.security.model.permission.resource.ResourceActionPolicy;
@@ -36,6 +37,7 @@ import org.metadatacenter.server.security.model.auth.CedarPermission;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -114,6 +116,32 @@ class ResourcePermissionModelTest {
 
     assertEquals(USER_ID + "|" + storedRole, key);
     assertEquals(USER_ID, CedarNodePermission.getId(key));
+  }
+
+  @Test
+  void aResolvedGrantProducesTheSameStoredKeyAsItsPrincipalAndRole() {
+    CedarNodeUserPermission user = new CedarNodeUserPermission(
+        new CedarUserExtract(USER_ID, "Given", "Family", "user@example.org"), ResourceRole.EDITOR);
+    CedarNodeGroupPermission group = new CedarNodeGroupPermission(
+        new CedarGroupExtract(GROUP_ID, "Group name"), ResourceRole.VIEWER);
+
+    assertEquals(USER_ID + "|editor", user.getKey());
+    assertEquals(GROUP_ID + "|viewer", group.getKey());
+    assertEquals(CedarNodeMaterializedPermissions.getKey(USER_ID, ResourceRole.EDITOR), user.getKey());
+  }
+
+  @Test
+  void materializedPermissionsKeepEachPrincipalsRoleAndTheEverybodyShare() {
+    CedarNodeMaterializedPermissions permissions = new CedarNodeMaterializedPermissions(
+        CedarFolderId.build("https://repo.example/folders/f"), NodeSharePermission.READ);
+
+    permissions.setUserRole(USER_ID, ResourceRole.EDITOR);
+    permissions.setGroupRole(GROUP_ID, ResourceRole.MANAGER);
+
+    assertEquals("https://repo.example/folders/f", permissions.getId());
+    assertSame(NodeSharePermission.READ, permissions.getEverybodyPermission());
+    assertEquals(Map.of(USER_ID, ResourceRole.EDITOR), permissions.getUserRoles());
+    assertEquals(Map.of(GROUP_ID, ResourceRole.MANAGER), permissions.getGroupRoles());
   }
 
   /**
@@ -198,6 +226,28 @@ class ResourcePermissionModelTest {
 
     assertThrows(UnrecognizedPropertyException.class,
         () -> mapper.readValue(json, ResourcePermissionsRequest.class));
+  }
+
+  /**
+   * Listing, creating in, copying into and moving into apply only to a folder. Every other
+   * capability applies to a folder and to every artifact type, and none applies to a user, a group
+   * or a category.
+   */
+  @ParameterizedTest
+  @EnumSource(ResourceCapability.class)
+  void eachCapabilityAppliesExactlyToTheTypesItSupports(ResourceCapability capability) {
+    Set<ResourceCapability> folderOnly = Set.of(ResourceCapability.LIST_FOLDER_CONTENTS,
+        ResourceCapability.CREATE_IN_FOLDER, ResourceCapability.COPY_INTO_FOLDER,
+        ResourceCapability.MOVE_INTO_FOLDER);
+    Set<CedarResourceType> expected = folderOnly.contains(capability)
+        ? Set.of(CedarResourceType.FOLDER)
+        : Set.of(CedarResourceType.FOLDER, CedarResourceType.FIELD, CedarResourceType.ELEMENT,
+            CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE);
+
+    assertEquals(expected, capability.getSupportedResourceTypes());
+    for (CedarResourceType type : CedarResourceType.values()) {
+      assertEquals(expected.contains(type), capability.appliesTo(type), type.name());
+    }
   }
 
   @Test
