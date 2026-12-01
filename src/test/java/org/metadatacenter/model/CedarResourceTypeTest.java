@@ -1,7 +1,12 @@
 package org.metadatacenter.model;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -28,5 +33,41 @@ class CedarResourceTypeTest {
   void anAtTypeThatNamesNoArtifactFindsNoType() {
     assertNull(CedarResourceType.forAtType("https://schema.metadatacenter.org/core/TemplateInstance"));
     assertNull(CedarResourceType.forAtType(null));
+  }
+
+  /**
+   * Only fields, elements and templates have versions. The version commands demand the update
+   * permission of a versioned type and refuse every other type.
+   */
+  @ParameterizedTest
+  @EnumSource(CedarResourceType.class)
+  void onlyFieldsElementsAndTemplatesAreVersioned(CedarResourceType type) {
+    Set<CedarResourceType> versioned = Set.of(
+        CedarResourceType.FIELD, CedarResourceType.ELEMENT, CedarResourceType.TEMPLATE);
+
+    assertEquals(versioned.contains(type), type.isVersioned());
+  }
+
+  /** A DOI can be minted for a template or a template instance and for nothing else. */
+  @ParameterizedTest
+  @EnumSource(CedarResourceType.class)
+  void onlyTemplatesAndInstancesSupportADoi(CedarResourceType type) {
+    Set<CedarResourceType> withDoi = Set.of(CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE);
+
+    assertEquals(withDoi.contains(type), type.supportsDOI());
+  }
+
+  @ParameterizedTest
+  @EnumSource(CedarResourceType.class)
+  void eachTypeIsFoundByItsValueAndByItsPrefix(CedarResourceType type) {
+    assertSame(type, CedarResourceType.forValue(type.getValue()));
+    assertSame(type, CedarResourceType.forPrefix(type.getPrefix()));
+  }
+
+  @Test
+  void aValueOrPrefixThatNamesNoTypeFindsNoType() {
+    assertNull(CedarResourceType.forValue("artifact"));
+    assertNull(CedarResourceType.forValue(null));
+    assertNull(CedarResourceType.forPrefix("artifacts"));
   }
 }
