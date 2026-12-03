@@ -1,13 +1,18 @@
 package org.metadatacenter.server.security.model.user;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 public class CedarUserUIFolderView {
 
+  @Schema(nullable = true)
   private String currentFolderId;
 
+  @Schema(nullable = true)
   private String sortBy;
 
+  @Schema(nullable = true)
   private SortDirection sortDirection;
 
+  @Schema(nullable = true)
   private ViewMode viewMode;
 
   public CedarUserUIFolderView() {

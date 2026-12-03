@@ -28,10 +28,13 @@ public class CedarUserUIWorkspace {
   private List<CedarResourceType> resourceTypes = new ArrayList<>();
 
   // The last-modified range, or null for any date. The bounds apply only to a custom range.
+  @Schema(nullable = true)
   private ResourceModifiedFilter modified;
 
+  @Schema(nullable = true)
   private LocalDate modifiedAfter;
 
+  @Schema(nullable = true)
   private LocalDate modifiedBefore;
 
   private ResourceVersionFilter version = ResourceVersionFilter.ALL;

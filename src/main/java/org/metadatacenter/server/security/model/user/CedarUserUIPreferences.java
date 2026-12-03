@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.metadatacenter.util.json.JsonMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,6 +31,7 @@ public class CedarUserUIPreferences {
 
   private boolean useMetadataEditorV2;
 
+  @Schema(nullable = true)
   private String stylesheet;
 
   // User's preferred date format, as a moment.js-style token (e.g. "MM/DD/YYYY"). Defaults non-null
