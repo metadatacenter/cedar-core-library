@@ -1,5 +1,6 @@
 package org.metadatacenter.exception.security;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -37,5 +38,13 @@ class UnknownAuthorizationTypeExceptionTest {
       assertFalse(refusal.getErrorPack().getParameters().toString().contains(header));
     }
     assertNull(refusal.getErrorPack().getParameters().get("authScheme"));
+  }
+
+  @Test
+  void aMissingHeaderNamesNoScheme() {
+    UnknownAuthorizationTypeException refusal = new UnknownAuthorizationTypeException(null);
+
+    assertEquals("Found unknown Authorization data.", refusal.getMessage());
+    assertFalse(refusal.getErrorPack().getParameters().containsKey("authScheme"));
   }
 }

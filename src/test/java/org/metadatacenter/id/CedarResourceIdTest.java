@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -137,5 +138,31 @@ class CedarResourceIdTest {
     assertEquals(CedarGroupId.build(ID).hashCode(), CedarGroupId.build(ID).hashCode());
     assertEquals(CedarUserId.build(ID), CedarUserId.build(ID));
     assertNotEquals(CedarUserId.build(ID), CedarUserId.build(ID + "x"));
+  }
+
+  @Test
+  void anIdentifierIsNeverEqualToItsText() {
+    assertFalse(CedarUserId.build(ID).equals(ID));
+    assertFalse(CedarUserId.build(ID).equals(null));
+    assertNotEquals(CedarUserId.build(ID).hashCode(), CedarUserId.build(ID + "x").hashCode());
+  }
+
+  @Test
+  void theRemainingBuildersKeepTheIdentifierTheyAreGiven() {
+    assertEquals(ID, CedarUntypedResourceId.build(ID).getId());
+    assertEquals(ID, CedarUntypedArtifactId.build(ID).getId());
+    assertEquals(ID, CedarElementInstanceId.build(ID).getId());
+    CedarTypedSchemaArtifactId typed = CedarTypedSchemaArtifactId.build(CedarResourceType.ELEMENT, ID);
+    assertEquals(ID, typed.getId());
+    assertSame(CedarResourceType.ELEMENT, typed.getType());
+  }
+
+  @Test
+  void aFilesystemIdentifierNarrowsToItself() {
+    CedarFilesystemResourceId folder = CedarFolderId.build(ID);
+    CedarFilesystemResourceId template = CedarTemplateId.build(ID);
+
+    assertSame(folder, folder.asFolderId());
+    assertSame(template, template.asArtifactId());
   }
 }

@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.error.CedarErrorKey;
 import org.metadatacenter.error.CedarErrorPack;
+import org.metadatacenter.error.CedarErrorReasonKey;
 import org.metadatacenter.http.CedarResponseStatus;
 
 import java.io.IOException;
@@ -66,6 +67,21 @@ class CedarExceptionStatusTest {
     assertEquals(CedarErrorKey.INVALID_INPUT, plain.getErrorPack().getErrorKey());
     assertDecided(CedarResponseStatus.BAD_REQUEST, keyed);
     assertEquals(CedarErrorKey.MISSING_PARAMETER, keyed.getErrorPack().getErrorKey());
+  }
+
+  @Test
+  @DisplayName("The refusal details set on an exception are recorded in its pack, and the same exception is thrown")
+  void refusalDetailsAreRecordedOnThePackOfTheSameException() {
+    CedarPermissionException e = new CedarPermissionException("The folder is not empty");
+
+    assertSame(e, e.errorKey(CedarErrorKey.NOT_AUTHORIZED));
+    assertSame(e, e.errorReasonKey(CedarErrorReasonKey.NON_EMPTY_FOLDER));
+    assertSame(e, e.parameter("folderId", "https://repo.example/folders/f"));
+
+    assertEquals(CedarErrorKey.NOT_AUTHORIZED, e.getErrorPack().getErrorKey());
+    assertEquals(CedarErrorReasonKey.NON_EMPTY_FOLDER, e.getErrorPack().getErrorReasonKey());
+    assertEquals(Map.of("folderId", "https://repo.example/folders/f"), e.getErrorPack().getParameters());
+    assertDecided(CedarResponseStatus.FORBIDDEN, e);
   }
 
   private static void assertDecided(CedarResponseStatus expected, CedarException e) {
