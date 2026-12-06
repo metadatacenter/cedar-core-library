@@ -25,6 +25,8 @@ public abstract class CedarArtifactId extends CedarFilesystemResourceId {
         return new CedarTemplateId(id);
       case INSTANCE:
         return new CedarTemplateInstanceId(id);
+      default:
+        break;
     }
     log.error("Error creating CedarArtifactId, unrecognized type:" + type);
     return null;

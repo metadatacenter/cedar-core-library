@@ -23,6 +23,8 @@ public abstract class CedarSchemaArtifactId extends CedarArtifactId {
         return CedarElementId.build(id);
       case TEMPLATE:
         return CedarTemplateId.build(id);
+      default:
+        break;
     }
     log.error("Error creating CedarSchemaArtifactId, unrecognized type:" + type);
     return null;

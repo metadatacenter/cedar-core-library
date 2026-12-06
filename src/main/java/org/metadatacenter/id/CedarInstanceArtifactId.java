@@ -19,6 +19,8 @@ public abstract class CedarInstanceArtifactId extends CedarArtifactId {
     switch (type) {
       case INSTANCE:
         return CedarTemplateInstanceId.build(id);
+      default:
+        break;
     }
     log.error("Error creating CedarInstanceArtifactId, unrecognized type:" + type);
     return null;
