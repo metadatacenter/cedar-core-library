@@ -27,6 +27,8 @@ public abstract class CedarFilesystemResourceId extends CedarResourceId {
         return CedarTemplateId.build(id);
       case INSTANCE:
         return CedarTemplateInstanceId.build(id);
+      default:
+        break;
     }
     log.error("Error creating CedarFilesystemResourceId, unrecognized type:" + type);
     return null;

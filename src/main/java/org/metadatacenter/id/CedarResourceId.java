@@ -37,6 +37,8 @@ public abstract class CedarResourceId {
         return CedarGroupId.build(id);
       case USER:
         return CedarUserId.build(id);
+      default:
+        break;
     }
     log.error("Error creating CedarResourceId, unrecognized type:" + type);
     return null;
