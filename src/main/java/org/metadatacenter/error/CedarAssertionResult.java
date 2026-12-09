@@ -52,7 +52,7 @@ public class CedarAssertionResult {
     return this;
   }
 
-  public CedarAssertionResult parameter(String name, Object value) {
+  public CedarAssertionResult parameter(String name, @Nullable Object value) {
     this.errorPack.parameter(name, value);
     return this;
   }

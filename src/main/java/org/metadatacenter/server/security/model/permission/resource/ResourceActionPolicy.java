@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.permission.resource;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.model.CedarResourceType;
 
 import java.util.Collections;
@@ -15,9 +16,9 @@ public final class ResourceActionPolicy {
   private ResourceActionPolicy() {
   }
 
-  public static Set<ResourceAction> evaluate(CedarResourceType resourceType,
-                                             Set<ResourceCapability> capabilities,
-                                             Boolean open) {
+  public static Set<ResourceAction> evaluate(@Nullable CedarResourceType resourceType,
+                                             @Nullable Set<ResourceCapability> capabilities,
+                                             @Nullable Boolean open) {
     if (resourceType == null || capabilities == null) {
       return Collections.emptySet();
     }

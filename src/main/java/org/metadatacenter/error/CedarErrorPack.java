@@ -22,7 +22,7 @@ public class CedarErrorPack {
    * deliberate 403 into the type's default.
    */
   private boolean statusChosenExplicitly = false;
-  private CedarErrorKey errorKey = CedarErrorKey.NONE;
+  private @Nullable CedarErrorKey errorKey = CedarErrorKey.NONE;
   private CedarErrorReasonKey errorReasonKey = CedarErrorReasonKey.NONE;
   private @Nullable String message;
   private final Map<String, Object> parameters;
@@ -171,11 +171,11 @@ public class CedarErrorPack {
     return this;
   }
 
-  public CedarErrorKey getErrorKey() {
+  public @Nullable CedarErrorKey getErrorKey() {
     return errorKey;
   }
 
-  public CedarErrorPack errorKey(CedarErrorKey errorKey) {
+  public CedarErrorPack errorKey(@Nullable CedarErrorKey errorKey) {
     this.errorKey = errorKey;
     return this;
   }
@@ -210,7 +210,7 @@ public class CedarErrorPack {
     return entities;
   }
 
-  public CedarErrorPack parameter(String name, Object value) {
+  public CedarErrorPack parameter(String name, @Nullable Object value) {
     this.parameters.put(name, value);
     return this;
   }

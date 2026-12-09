@@ -1,11 +1,12 @@
 package org.metadatacenter.rest.assertion.noun;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.rest.CedarAssertionNoun;
 import org.metadatacenter.rest.context.CedarParameterSource;
 
 public interface CedarParameter extends CedarAssertionNoun {
 
-  String stringValue();
+  @Nullable String stringValue();
 
   boolean booleanValue();
 

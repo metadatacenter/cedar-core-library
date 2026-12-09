@@ -53,7 +53,7 @@ public enum ResourceRole {
     return requiredRole != null && precedence >= requiredRole.precedence;
   }
 
-  public static ResourceRole strongest(ResourceRole first, ResourceRole second) {
+  public static ResourceRole strongest(@Nullable ResourceRole first, ResourceRole second) {
     if (first == null) {
       return second;
     }

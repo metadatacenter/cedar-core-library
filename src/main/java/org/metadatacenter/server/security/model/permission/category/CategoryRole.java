@@ -44,7 +44,7 @@ public enum CategoryRole {
     return requiredRole != null && precedence >= requiredRole.precedence;
   }
 
-  public static CategoryRole strongest(CategoryRole first, CategoryRole second) {
+  public static CategoryRole strongest(@Nullable CategoryRole first, CategoryRole second) {
     if (first == null) {
       return second;
     }

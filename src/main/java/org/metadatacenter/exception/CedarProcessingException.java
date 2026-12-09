@@ -12,7 +12,7 @@ import org.metadatacenter.http.CedarResponseStatus;
  */
 public class CedarProcessingException extends CedarException {
 
-  public CedarProcessingException(@Nullable String message, Exception sourceException) {
+  public CedarProcessingException(@Nullable String message, @Nullable Exception sourceException) {
     super(message, sourceException);
     errorPack.status(CedarResponseStatus.INTERNAL_SERVER_ERROR);
   }

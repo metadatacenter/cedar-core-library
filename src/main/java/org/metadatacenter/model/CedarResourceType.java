@@ -93,7 +93,7 @@ public enum CedarResourceType {
     return resourceIdClass;
   }
 
-  public static @Nullable CedarResourceType forValue(String type) {
+  public static @Nullable CedarResourceType forValue(@Nullable String type) {
     for (CedarResourceType t : values()) {
       if (t.getValue().equals(type)) {
         return t;
@@ -111,7 +111,7 @@ public enum CedarResourceType {
     return null;
   }
 
-  public static @Nullable CedarResourceType forAtType(String atType) {
+  public static @Nullable CedarResourceType forAtType(@Nullable String atType) {
     if (AtType.STATIC_FIELD.equals(atType)) {
       return FIELD;
     }

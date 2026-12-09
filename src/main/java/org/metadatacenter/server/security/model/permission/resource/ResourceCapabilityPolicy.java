@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.permission.resource;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.model.CedarResourceType;
 import org.metadatacenter.server.security.model.auth.CedarPermission;
 import org.metadatacenter.server.security.model.user.CedarUser;
@@ -19,9 +20,9 @@ public final class ResourceCapabilityPolicy {
   private ResourceCapabilityPolicy() {
   }
 
-  public static Set<ResourceCapability> evaluate(ResourceAuthority authority,
-                                                  ResourceAccessContext context,
-                                                  CedarUser user) {
+  public static Set<ResourceCapability> evaluate(@Nullable ResourceAuthority authority,
+                                                  @Nullable ResourceAccessContext context,
+                                                  @Nullable CedarUser user) {
     if (authority == null || context == null || context.resourceType() == null) {
       return Collections.emptySet();
     }
@@ -36,13 +37,13 @@ public final class ResourceCapabilityPolicy {
   }
 
   public static boolean provides(ResourceAuthority authority, ResourceAccessContext context,
-                                 CedarUser user, ResourceCapability capability) {
+                                 @Nullable CedarUser user, ResourceCapability capability) {
     return capability != null && evaluate(authority, context, user).contains(capability);
   }
 
   private static void addAdministrativeCapabilities(EnumSet<ResourceCapability> capabilities,
                                                      CedarResourceType resourceType,
-                                                     CedarUser user) {
+                                                     @Nullable CedarUser user) {
     if (user == null) {
       return;
     }

@@ -62,7 +62,7 @@ public abstract class CedarException extends Exception {
     return this;
   }
 
-  public CedarException parameter(String name, Object value) {
+  public CedarException parameter(String name, @Nullable Object value) {
     errorPack.parameter(name, value);
     return this;
   }

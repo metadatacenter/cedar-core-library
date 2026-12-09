@@ -1,5 +1,6 @@
 package org.metadatacenter.server.result;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.error.*;
 import org.metadatacenter.operation.CedarOperationDescriptor;
 
@@ -13,7 +14,7 @@ public class BackendCallError {
     errorPack.status(errorType.getStatus());
   }
 
-  public BackendCallError message(String message) {
+  public BackendCallError message(@Nullable String message) {
     errorPack.message(message);
     return this;
   }
