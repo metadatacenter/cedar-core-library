@@ -64,4 +64,10 @@ public abstract class CedarResourceId {
   public int hashCode() {
     return Objects.hash(getId());
   }
+
+  /** The identifier itself, so a log line or message that names a resource says which one. */
+  @Override
+  public String toString() {
+    return String.valueOf(getId());
+  }
 }
