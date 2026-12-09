@@ -20,8 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 class RelationLabelTest {
 
   /**
-   * The grant writer stores CANREAD, EDITOR_ROLE and CANWRITE. The reader accepts VIEWER_ROLE and
-   * MANAGER_ROLE as well, so either name of a role reads back as that role.
+   * The grant writer stores VIEWER_ROLE, EDITOR_ROLE and MANAGER_ROLE. The reader accepts the
+   * legacy CANREAD and CANWRITE labels as well, so either name of a role reads back as that role.
    */
   @ParameterizedTest
   @CsvSource({
@@ -32,6 +32,21 @@ class RelationLabelTest {
     assertSame(role, RelationLabel.forValue(storedRelation).getResourceRole());
   }
 
+  /** New resource grants are written under the canonical relationship labels. */
+  @ParameterizedTest
+  @CsvSource({"VIEWER,VIEWER_ROLE", "EDITOR,EDITOR_ROLE", "MANAGER,MANAGER_ROLE"})
+  void eachResourceRoleIsWrittenUnderItsCanonicalRelation(ResourceRole role, String storedRelation) {
+    RelationLabel written = RelationLabel.forResourceRole(role);
+
+    assertEquals(storedRelation, written.toString());
+    assertSame(role, RelationLabel.forValue(storedRelation).getResourceRole());
+  }
+
+  @Test
+  void noResourceRoleSelectsNoRelation() {
+    assertNull(RelationLabel.forResourceRole(null));
+  }
+
   /** The resource ACL reader refuses a relation without a resource role rather than guessing one. */
   @ParameterizedTest
   @EnumSource(value = RelationLabel.class, mode = EnumSource.Mode.EXCLUDE,
@@ -40,16 +55,39 @@ class RelationLabelTest {
     assertNull(label.getResourceRole(), label.getValue());
   }
 
-  /** These are the four relations the category ACL reader accepts. */
+  /**
+   * The category grant writer stores VIEWER_ROLE, CLASSIFIER_ROLE, EDITOR_ROLE and MANAGER_ROLE.
+   * The reader accepts the legacy CANATTACHCATEGORY and CANWRITECATEGORY labels as well.
+   */
   @ParameterizedTest
   @CsvSource({
-      "VIEWER,VIEWER_ROLE", "CLASSIFIER,CANATTACHCATEGORY",
-      "EDITOR,EDITOR_ROLE", "MANAGER,CANWRITECATEGORY"})
+      "VIEWER_ROLE,VIEWER",
+      "CANATTACHCATEGORY,CLASSIFIER", "CLASSIFIER_ROLE,CLASSIFIER",
+      "EDITOR_ROLE,EDITOR",
+      "CANWRITECATEGORY,MANAGER", "MANAGER_ROLE,MANAGER"})
+  void eachStoredCategoryGrantReadsBackAsItsRole(String storedRelation, CategoryRole role) {
+    assertSame(role, RelationLabel.forValue(storedRelation).getCategoryRole());
+  }
+
+  /** New category grants are written under the canonical relationship labels. */
+  @ParameterizedTest
+  @CsvSource({
+      "VIEWER,VIEWER_ROLE", "CLASSIFIER,CLASSIFIER_ROLE",
+      "EDITOR,EDITOR_ROLE", "MANAGER,MANAGER_ROLE"})
   void eachCategoryRoleIsWrittenUnderTheRelationItIsReadBackFrom(CategoryRole role, String storedRelation) {
     RelationLabel written = RelationLabel.forCategoryRole(role);
 
     assertEquals(storedRelation, written.toString());
     assertSame(role, RelationLabel.forValue(storedRelation).getCategoryRole());
+  }
+
+  /** The category ACL reader refuses a relation without a category role rather than guessing one. */
+  @ParameterizedTest
+  @EnumSource(value = RelationLabel.class, mode = EnumSource.Mode.EXCLUDE,
+      names = {"VIEWER_ROLE", "CANATTACHCATEGORY", "CLASSIFIER_ROLE", "EDITOR_ROLE",
+          "CANWRITECATEGORY", "MANAGER_ROLE"})
+  void everyOtherRelationCarriesNoCategoryRole(RelationLabel label) {
+    assertNull(label.getCategoryRole(), label.getValue());
   }
 
   @Test
