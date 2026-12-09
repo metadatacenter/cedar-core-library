@@ -1,5 +1,7 @@
 package org.metadatacenter.model;
 
+import org.jspecify.annotations.Nullable;
+
 public enum SystemComponent {
 
   SERVER_GROUP(ServerName.GROUP),
@@ -35,8 +37,9 @@ public enum SystemComponent {
   UTIL_BIN("util-bin"), // shell scripts in cedar-development/bin/util
   ALL("all"); // generic case, include all variables
 
-  private ServerName serverName;
-  private String useCase;
+  // Each constant sets exactly one of the two.
+  private @Nullable ServerName serverName;
+  private @Nullable String useCase;
 
   SystemComponent(ServerName serverName) {
     this.serverName = serverName;
@@ -46,19 +49,20 @@ public enum SystemComponent {
     this.useCase = useCase;
   }
 
-  public ServerName getServerName() {
+  public @Nullable ServerName getServerName() {
     return serverName;
   }
 
   public String getStringValue() {
     if (serverName != null) {
       return serverName.getName();
-    } else {
+    } else if (useCase != null) {
       return useCase;
     }
+    throw new IllegalStateException("System component " + name() + " has neither a server name nor a use case");
   }
 
-  public static SystemComponent getFor(ServerName serverName) {
+  public static @Nullable SystemComponent getFor(ServerName serverName) {
     if (serverName == null) {
       return null;
     }
@@ -70,7 +74,7 @@ public enum SystemComponent {
     return null;
   }
 
-  public static SystemComponent getForUseCase(String useCase) {
+  public static @Nullable SystemComponent getForUseCase(String useCase) {
     for (SystemComponent sc : values()) {
       if (sc.useCase != null && sc.useCase.equals(useCase)) {
         return sc;

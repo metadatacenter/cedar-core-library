@@ -1,5 +1,6 @@
 package org.metadatacenter.util.json;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
@@ -49,7 +50,7 @@ public final class CedarJavaTimeModule {
     return module;
   }
 
-  static OffsetDateTime parseXsdDateTime(String text) {
+  static @Nullable OffsetDateTime parseXsdDateTime(String text) {
     TemporalAccessor parsed = LENIENT_XSD_DATE_TIME.parse(text);
     ZoneOffset offset = parsed.query(TemporalQueries.offset());
     if (offset != null) {
@@ -77,7 +78,7 @@ public final class CedarJavaTimeModule {
     }
 
     @Override
-    public OffsetDateTime deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+    public @Nullable OffsetDateTime deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
       if (!p.hasToken(JsonToken.VALUE_STRING)) {
         return (OffsetDateTime) ctxt.handleUnexpectedToken(OffsetDateTime.class, p);
       }

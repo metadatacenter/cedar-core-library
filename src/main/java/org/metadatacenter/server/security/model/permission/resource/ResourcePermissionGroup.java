@@ -12,6 +12,7 @@ public class ResourcePermissionGroup {
 
   private static final Logger log = LoggerFactory.getLogger(ResourcePermissionGroup.class);
 
+  @SuppressWarnings("NullAway.Init")
   public ResourcePermissionGroup() {
   }
 

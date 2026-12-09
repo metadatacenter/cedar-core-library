@@ -1,5 +1,6 @@
 package org.metadatacenter.exception;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.http.CedarResponseStatus;
 
 /**
@@ -12,7 +13,7 @@ import org.metadatacenter.http.CedarResponseStatus;
  */
 public class CedarDependencyUnavailableException extends CedarProcessingException {
 
-  public CedarDependencyUnavailableException(String message, Exception sourceException) {
+  public CedarDependencyUnavailableException(@Nullable String message, Exception sourceException) {
     super(message, sourceException);
     getErrorPack().status(CedarResponseStatus.SERVICE_UNAVAILABLE);
   }

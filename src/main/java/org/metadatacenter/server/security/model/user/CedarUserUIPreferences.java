@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.metadatacenter.util.json.JsonMapper;
 import org.slf4j.Logger;
@@ -32,7 +33,7 @@ public class CedarUserUIPreferences {
   private boolean useMetadataEditorV2;
 
   @Schema(nullable = true)
-  private String stylesheet;
+  private @Nullable String stylesheet;
 
   // User's preferred date format, as a moment.js-style token (e.g. "MM/DD/YYYY"). Defaults non-null
   // so the value is always present and served up in the user profile.
@@ -144,11 +145,11 @@ public class CedarUserUIPreferences {
     this.metadataEditor = metadataEditor;
   }
 
-  public String getStylesheet() {
+  public @Nullable String getStylesheet() {
     return stylesheet;
   }
 
-  public void setStylesheet(String stylesheet) {
+  public void setStylesheet(@Nullable String stylesheet) {
     this.stylesheet = stylesheet;
   }
 

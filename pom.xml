@@ -22,6 +22,9 @@
     <cedar.coverage.line.minimum>0.76</cedar.coverage.line.minimum>
     <!-- Branch coverage measured on 2026-10-26: 66.6%. The build fails below this floor. -->
     <cedar.coverage.branch.minimum>0.64</cedar.coverage.branch.minimum>
+    <!-- The opt-in -Pnullaway profile checks every package of the library, with JSpecify @Nullable
+         marking every value that may be absent. -->
+    <nullaway.annotated.packages>org.metadatacenter.error,org.metadatacenter.exception,org.metadatacenter.exception.security,org.metadatacenter.id,org.metadatacenter.model,org.metadatacenter.operation,org.metadatacenter.rest,org.metadatacenter.rest.assertion.noun,org.metadatacenter.rest.context,org.metadatacenter.server.neo4j.cypher,org.metadatacenter.server.result,org.metadatacenter.server.security.model,org.metadatacenter.server.security.model.auth,org.metadatacenter.server.security.model.permission.category,org.metadatacenter.server.security.model.permission.resource,org.metadatacenter.server.security.model.user,org.metadatacenter.util.json</nullaway.annotated.packages>
   </properties>
 
   <scm>
@@ -31,6 +34,11 @@
   </scm>
 
   <dependencies>
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+    </dependency>
+
 
     <dependency>
       <groupId>org.metadatacenter</groupId>

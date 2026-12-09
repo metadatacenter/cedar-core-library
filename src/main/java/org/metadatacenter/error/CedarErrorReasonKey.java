@@ -1,5 +1,6 @@
 package org.metadatacenter.error;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum CedarErrorReasonKey {
@@ -14,14 +15,15 @@ public enum CedarErrorReasonKey {
   VALIDATION_ERROR("validationError"),
   CONTINUATION_EXPIRED("continuationExpired");
 
-  private final String value;
+  // NONE has no value.
+  private final @Nullable String value;
 
-  CedarErrorReasonKey(String value) {
+  CedarErrorReasonKey(@Nullable String value) {
     this.value = value;
   }
 
   @JsonValue
-  public String getValue() {
+  public @Nullable String getValue() {
     return value;
   }
 

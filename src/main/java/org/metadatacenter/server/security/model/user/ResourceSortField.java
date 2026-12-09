@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -22,7 +23,7 @@ public enum ResourceSortField {
   }
 
   @JsonCreator
-  public static ResourceSortField forValue(String value) {
+  public static @Nullable ResourceSortField forValue(String value) {
     for (ResourceSortField f : values()) {
       if (f.getValue().equals(value)) {
         return f;

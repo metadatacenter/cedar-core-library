@@ -1,52 +1,53 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import io.swagger.v3.oas.annotations.media.Schema;
 public class CedarUserUIFolderView {
 
   @Schema(nullable = true)
-  private String currentFolderId;
+  private @Nullable String currentFolderId;
 
   @Schema(nullable = true)
-  private String sortBy;
+  private @Nullable String sortBy;
 
   @Schema(nullable = true)
-  private SortDirection sortDirection;
+  private @Nullable SortDirection sortDirection;
 
   @Schema(nullable = true)
-  private ViewMode viewMode;
+  private @Nullable ViewMode viewMode;
 
   public CedarUserUIFolderView() {
   }
 
-  public String getCurrentFolderId() {
+  public @Nullable String getCurrentFolderId() {
     return currentFolderId;
   }
 
-  public void setCurrentFolderId(String currentFolderId) {
+  public void setCurrentFolderId(@Nullable String currentFolderId) {
     this.currentFolderId = currentFolderId;
   }
 
-  public String getSortBy() {
+  public @Nullable String getSortBy() {
     return sortBy;
   }
 
-  public void setSortBy(String sortBy) {
+  public void setSortBy(@Nullable String sortBy) {
     this.sortBy = sortBy;
   }
 
-  public SortDirection getSortDirection() {
+  public @Nullable SortDirection getSortDirection() {
     return sortDirection;
   }
 
-  public void setSortDirection(SortDirection sortDirection) {
+  public void setSortDirection(@Nullable SortDirection sortDirection) {
     this.sortDirection = sortDirection;
   }
 
-  public ViewMode getViewMode() {
+  public @Nullable ViewMode getViewMode() {
     return viewMode;
   }
 
-  public void setViewMode(ViewMode viewMode) {
+  public void setViewMode(@Nullable ViewMode viewMode) {
     this.viewMode = viewMode;
   }
 }

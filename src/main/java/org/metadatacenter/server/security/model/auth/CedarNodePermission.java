@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.auth;
 
+import org.jspecify.annotations.Nullable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.metadatacenter.server.security.model.permission.resource.ResourceRole;
 
@@ -8,6 +9,7 @@ public abstract class CedarNodePermission {
   protected ResourceRole role;
   protected static final String KEY_SEPARATOR = "|";
 
+  @SuppressWarnings("NullAway.Init")
   public CedarNodePermission() {
   }
 
@@ -31,7 +33,7 @@ public abstract class CedarNodePermission {
     return objectId + KEY_SEPARATOR + role.getValue();
   }
 
-  public static String getId(String key) {
+  public static @Nullable String getId(String key) {
     if (key != null) {
       int pos = key.indexOf(KEY_SEPARATOR);
       if (pos != -1) {

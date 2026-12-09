@@ -1,5 +1,7 @@
 package org.metadatacenter.error;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +9,7 @@ public class CedarErrorPackException extends CedarErrorPackSingleException {
 
   private final List<CedarErrorPackSingleException> causes;
 
-  public CedarErrorPackException(Exception e) {
+  public CedarErrorPackException(@Nullable Exception e) {
     causes = new ArrayList<>();
     if (e != null) {
       this.message = e.getMessage();
@@ -17,7 +19,7 @@ public class CedarErrorPackException extends CedarErrorPackSingleException {
     }
   }
 
-  private void appendCause(Throwable cause) {
+  private void appendCause(@Nullable Throwable cause) {
     if (cause != null) {
       CedarErrorPackSingleException c = new CedarErrorPackSingleException();
       c.message = cause.getMessage();

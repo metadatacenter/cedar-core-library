@@ -1,5 +1,6 @@
 package org.metadatacenter.error;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.http.CedarResponseStatus;
 import org.metadatacenter.server.result.BackendCallError;
 import org.metadatacenter.server.result.BackendCallResult;
@@ -8,7 +9,7 @@ public class CedarAssertionResult {
 
   private CedarErrorPack errorPack;
 
-  public CedarAssertionResult(String message) {
+  public CedarAssertionResult(@Nullable String message) {
     this.errorPack = new CedarErrorPack();
     errorPack.message(message);
   }

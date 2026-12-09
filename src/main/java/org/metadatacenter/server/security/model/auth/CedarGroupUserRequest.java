@@ -13,6 +13,7 @@ public class CedarGroupUserRequest {
   private boolean administrator;
   private boolean member;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarGroupUserRequest() {
   }
 

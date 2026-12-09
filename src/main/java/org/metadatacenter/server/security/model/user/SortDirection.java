@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -19,7 +20,7 @@ public enum SortDirection {
   }
 
   @JsonCreator
-  public static SortDirection forValue(String v) {
+  public static @Nullable SortDirection forValue(String v) {
     for (SortDirection sd : SortDirection.values()) {
       if (sd.getValue().equals(v)) {
         return sd;

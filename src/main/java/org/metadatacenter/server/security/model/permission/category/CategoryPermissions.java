@@ -12,6 +12,7 @@ public class CategoryPermissions {
   private final List<CategoryGroupPermission> groupPermissions;
 
 
+  @SuppressWarnings("NullAway.Init")
   public CategoryPermissions() {
     userPermissions = new ArrayList<>();
     groupPermissions = new ArrayList<>();

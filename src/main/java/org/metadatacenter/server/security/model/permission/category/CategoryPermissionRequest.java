@@ -11,6 +11,7 @@ public class CategoryPermissionRequest {
   private List<CategoryPermissionGroupPermissionPair> groupPermissions;
 
 
+  @SuppressWarnings("NullAway.Init")
   public CategoryPermissionRequest() {
     userPermissions = new ArrayList<>();
     groupPermissions = new ArrayList<>();

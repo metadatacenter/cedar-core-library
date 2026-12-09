@@ -1,5 +1,6 @@
 package org.metadatacenter.exception.security;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.error.CedarErrorKey;
 import org.metadatacenter.error.CedarSuggestedAction;
 import org.metadatacenter.http.CedarResponseStatus;
@@ -26,7 +27,7 @@ public class UnknownAuthorizationTypeException extends CedarAccessException {
     errorPack.suggestedAction(CedarSuggestedAction.LOGOUT_IMMEDIATELY);
   }
 
-  private static String schemeOf(String authHeader) {
+  private static @Nullable String schemeOf(String authHeader) {
     if (authHeader == null) {
       return null;
     }

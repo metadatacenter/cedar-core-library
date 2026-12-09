@@ -1,5 +1,6 @@
 package org.metadatacenter.exception;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.error.CedarErrorKey;
 import org.metadatacenter.error.CedarErrorPack;
 import org.metadatacenter.error.CedarErrorPackException;
@@ -12,10 +13,7 @@ public abstract class CedarException extends Exception {
   protected CedarErrorPack errorPack;
   protected boolean showFullStackTrace = false;
 
-  private CedarException() {
-  }
-
-  public CedarException(String message, Exception sourceException) {
+  public CedarException(@Nullable String message, @Nullable Exception sourceException) {
     super(message, sourceException);
     errorPack = new CedarErrorPack();
     errorPack.message(message);
@@ -26,7 +24,7 @@ public abstract class CedarException extends Exception {
     }
   }
 
-  public CedarException(String message, CedarErrorPackException errorPackException) {
+  public CedarException(@Nullable String message, @Nullable CedarErrorPackException errorPackException) {
     super(message);
     errorPack = new CedarErrorPack();
     errorPack.message(message);
@@ -37,7 +35,7 @@ public abstract class CedarException extends Exception {
     }
   }
 
-  protected CedarException(String message) {
+  protected CedarException(@Nullable String message) {
     this(message, (Exception) null);
   }
 

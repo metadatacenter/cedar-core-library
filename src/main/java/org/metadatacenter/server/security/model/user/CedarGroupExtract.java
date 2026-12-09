@@ -19,6 +19,7 @@ public class CedarGroupExtract {
   // response became unreadable to any Java client using these model classes, while an ACL with only
   // user grants read back fine because CedarUserExtract already had one. The fields are mutable and
   // have setters, so this plus the existing setters is all Jackson needs.
+  @SuppressWarnings("NullAway.Init")
   public CedarGroupExtract() {
   }
 

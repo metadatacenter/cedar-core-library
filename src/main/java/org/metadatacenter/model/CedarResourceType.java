@@ -1,5 +1,6 @@
 package org.metadatacenter.model;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.metadatacenter.id.*;
 
@@ -64,10 +65,11 @@ public enum CedarResourceType {
 
   private final String value;
   private final String prefix;
-  private final String atType;
-  private final Class<CedarResourceId> resourceIdClass;
+  // Only the schema artifacts have an '@type', and only the types an identifier class stands for have one.
+  private final @Nullable String atType;
+  private final @Nullable Class<CedarResourceId> resourceIdClass;
 
-  CedarResourceType(String value, String prefix, String atType, Class resourceIdClass) {
+  CedarResourceType(String value, String prefix, @Nullable String atType, @Nullable Class resourceIdClass) {
     this.value = value;
     this.prefix = prefix;
     this.atType = atType;
@@ -83,15 +85,15 @@ public enum CedarResourceType {
     return prefix;
   }
 
-  public String getAtType() {
+  public @Nullable String getAtType() {
     return atType;
   }
 
-  public Class<CedarResourceId> getResourceIdClass() {
+  public @Nullable Class<CedarResourceId> getResourceIdClass() {
     return resourceIdClass;
   }
 
-  public static CedarResourceType forValue(String type) {
+  public static @Nullable CedarResourceType forValue(String type) {
     for (CedarResourceType t : values()) {
       if (t.getValue().equals(type)) {
         return t;
@@ -100,7 +102,7 @@ public enum CedarResourceType {
     return null;
   }
 
-  public static CedarResourceType forPrefix(String prefix) {
+  public static @Nullable CedarResourceType forPrefix(String prefix) {
     for (CedarResourceType t : values()) {
       if (t.getPrefix().equals(prefix)) {
         return t;
@@ -109,7 +111,7 @@ public enum CedarResourceType {
     return null;
   }
 
-  public static CedarResourceType forAtType(String atType) {
+  public static @Nullable CedarResourceType forAtType(String atType) {
     if (AtType.STATIC_FIELD.equals(atType)) {
       return FIELD;
     }
@@ -123,7 +125,7 @@ public enum CedarResourceType {
     return null;
   }
 
-  public static <T extends CedarResourceId> CedarResourceType forResourceIdClass(Class<T> type) {
+  public static <T extends CedarResourceId> @Nullable CedarResourceType forResourceIdClass(Class<T> type) {
     if (type != null) {
       for (CedarResourceType t : values()) {
         if (type.equals(t.getResourceIdClass())) {

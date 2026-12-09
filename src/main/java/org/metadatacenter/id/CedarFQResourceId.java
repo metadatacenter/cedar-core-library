@@ -1,5 +1,6 @@
 package org.metadatacenter.id;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.model.CedarResourceType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,7 +25,7 @@ public class CedarFQResourceId {
     this.uuid = uuid;
   }
 
-  public static CedarFQResourceId build(String id) {
+  public static @Nullable CedarFQResourceId build(String id) {
     Matcher matcher = CEDAR_URL_PATTERN.matcher(id);
     if (matcher.find()) {
       String prefixString = matcher.group(3);

@@ -1,5 +1,6 @@
 package org.metadatacenter.error;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum CedarErrorKey {
@@ -162,14 +163,15 @@ public enum CedarErrorKey {
   RATE_LIMIT_UNAVAILABLE("rateLimitUnavailable"),
   INTERNAL_ERROR("internalError");
 
-  private final String value;
+  // NONE has no value.
+  private final @Nullable String value;
 
-  CedarErrorKey(String value) {
+  CedarErrorKey(@Nullable String value) {
     this.value = value;
   }
 
   @JsonValue
-  public String getValue() {
+  public @Nullable String getValue() {
     return value;
   }
 

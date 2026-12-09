@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
@@ -29,13 +30,13 @@ public class CedarUserUIWorkspace {
 
   // The last-modified range, or null for any date. The bounds apply only to a custom range.
   @Schema(nullable = true)
-  private ResourceModifiedFilter modified;
+  private @Nullable ResourceModifiedFilter modified;
 
   @Schema(nullable = true)
-  private LocalDate modifiedAfter;
+  private @Nullable LocalDate modifiedAfter;
 
   @Schema(nullable = true)
-  private LocalDate modifiedBefore;
+  private @Nullable LocalDate modifiedBefore;
 
   private ResourceVersionFilter version = ResourceVersionFilter.ALL;
 
@@ -58,27 +59,27 @@ public class CedarUserUIWorkspace {
     this.resourceTypes = resourceTypes;
   }
 
-  public ResourceModifiedFilter getModified() {
+  public @Nullable ResourceModifiedFilter getModified() {
     return modified;
   }
 
-  public void setModified(ResourceModifiedFilter modified) {
+  public void setModified(@Nullable ResourceModifiedFilter modified) {
     this.modified = modified;
   }
 
-  public LocalDate getModifiedAfter() {
+  public @Nullable LocalDate getModifiedAfter() {
     return modifiedAfter;
   }
 
-  public void setModifiedAfter(LocalDate modifiedAfter) {
+  public void setModifiedAfter(@Nullable LocalDate modifiedAfter) {
     this.modifiedAfter = modifiedAfter;
   }
 
-  public LocalDate getModifiedBefore() {
+  public @Nullable LocalDate getModifiedBefore() {
     return modifiedBefore;
   }
 
-  public void setModifiedBefore(LocalDate modifiedBefore) {
+  public void setModifiedBefore(@Nullable LocalDate modifiedBefore) {
     this.modifiedBefore = modifiedBefore;
   }
 

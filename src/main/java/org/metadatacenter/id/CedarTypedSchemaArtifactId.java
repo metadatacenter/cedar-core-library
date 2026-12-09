@@ -10,6 +10,7 @@ public class CedarTypedSchemaArtifactId extends CedarSchemaArtifactId {
 
   private CedarResourceType type;
 
+  @SuppressWarnings("NullAway.Init")
   private CedarTypedSchemaArtifactId() {
   }
 

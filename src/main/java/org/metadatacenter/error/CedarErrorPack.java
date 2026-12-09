@@ -1,5 +1,6 @@
 package org.metadatacenter.error;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.http.CedarResponseStatus;
 import org.metadatacenter.operation.CedarOperationDescriptor;
 
@@ -23,14 +24,15 @@ public class CedarErrorPack {
   private boolean statusChosenExplicitly = false;
   private CedarErrorKey errorKey = CedarErrorKey.NONE;
   private CedarErrorReasonKey errorReasonKey = CedarErrorReasonKey.NONE;
-  private String message;
+  private @Nullable String message;
   private final Map<String, Object> parameters;
   private final Map<String, Object> objects;
   private final Map<String, Object> entities;
-  private CedarSuggestedAction suggestedAction = CedarSuggestedAction.NONE;
-  private Exception originalException;
-  private CedarErrorPackException sourceException;
-  private CedarOperationDescriptor operation;
+  // A security exception may pass no suggested action, which clears the default.
+  private @Nullable CedarSuggestedAction suggestedAction = CedarSuggestedAction.NONE;
+  private @Nullable Exception originalException;
+  private @Nullable CedarErrorPackException sourceException;
+  private @Nullable CedarOperationDescriptor operation;
 
   public CedarErrorPack() {
     parameters = new HashMap<>();
@@ -187,11 +189,11 @@ public class CedarErrorPack {
     return this;
   }
 
-  public String getMessage() {
+  public @Nullable String getMessage() {
     return message;
   }
 
-  public CedarErrorPack message(String message) {
+  public CedarErrorPack message(@Nullable String message) {
     this.message = message;
     return this;
   }
@@ -223,16 +225,16 @@ public class CedarErrorPack {
     return this;
   }
 
-  public CedarSuggestedAction getSuggestedAction() {
+  public @Nullable CedarSuggestedAction getSuggestedAction() {
     return suggestedAction;
   }
 
-  public CedarErrorPack suggestedAction(CedarSuggestedAction suggestedAction) {
+  public CedarErrorPack suggestedAction(@Nullable CedarSuggestedAction suggestedAction) {
     this.suggestedAction = suggestedAction;
     return this;
   }
 
-  public CedarErrorPackException getSourceException() {
+  public @Nullable CedarErrorPackException getSourceException() {
     return sourceException;
   }
 
@@ -242,7 +244,7 @@ public class CedarErrorPack {
     return this;
   }
 
-  public Exception getOriginalException() {
+  public @Nullable Exception getOriginalException() {
     return originalException;
   }
 
@@ -250,7 +252,7 @@ public class CedarErrorPack {
     this.sourceException = sourceException;
   }
 
-  public CedarOperationDescriptor getOperation() {
+  public @Nullable CedarOperationDescriptor getOperation() {
     return operation;
   }
 

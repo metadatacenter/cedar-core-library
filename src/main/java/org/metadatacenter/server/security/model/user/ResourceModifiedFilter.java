@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -28,7 +29,7 @@ public enum ResourceModifiedFilter {
   }
 
   @JsonCreator
-  public static ResourceModifiedFilter forValue(String value) {
+  public static @Nullable ResourceModifiedFilter forValue(String value) {
     for (ResourceModifiedFilter f : values()) {
       if (f.getValue().equals(value)) {
         return f;

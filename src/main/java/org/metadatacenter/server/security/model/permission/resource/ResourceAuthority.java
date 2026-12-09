@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.permission.resource;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.model.CedarResourceType;
 
 import java.util.Collections;
@@ -7,10 +8,10 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /** The role and ownership that apply to one user on one artifact or folder. */
-public record ResourceAuthority(ResourceRole role, boolean owner) {
+public record ResourceAuthority(@Nullable ResourceRole role, boolean owner) {
 
   /** Highest role requirement this authority satisfies; ownership itself remains separate from role. */
-  public ResourceRole highestSatisfiedRole() {
+  public @Nullable ResourceRole highestSatisfiedRole() {
     return owner ? ResourceRole.MANAGER : role;
   }
 

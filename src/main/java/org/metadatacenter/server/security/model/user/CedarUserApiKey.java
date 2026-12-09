@@ -26,6 +26,7 @@ public class CedarUserApiKey {
   private OffsetDateTime creationDate;
   private boolean enabled;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarUserApiKey() {
   }
 

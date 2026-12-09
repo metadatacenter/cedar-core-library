@@ -1,5 +1,7 @@
 package org.metadatacenter.server.neo4j.cypher;
 
+import org.jspecify.annotations.Nullable;
+
 public enum NodeProperty implements CypherQueryParameter {
 
   ID(Label.ID),
@@ -122,7 +124,7 @@ public enum NodeProperty implements CypherQueryParameter {
     return value;
   }
 
-  public static NodeProperty forValue(String type) {
+  public static @Nullable NodeProperty forValue(String type) {
     for (NodeProperty t : values()) {
       if (t.getValue().equals(type)) {
         return t;
