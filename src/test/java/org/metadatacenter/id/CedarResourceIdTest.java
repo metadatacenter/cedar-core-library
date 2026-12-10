@@ -140,6 +140,17 @@ class CedarResourceIdTest {
     assertNotEquals(CedarUserId.build(ID), CedarUserId.build(ID + "x"));
   }
 
+  /** A log line or message that names a resource prints the resource's identifier. */
+  @ParameterizedTest
+  @EnumSource(value = CedarResourceType.class, names = {"FOLDER", "FIELD", "ELEMENT", "TEMPLATE", "INSTANCE",
+      "CATEGORY", "GROUP", "USER"})
+  void anIdentifierPrintsAsItsIri(CedarResourceType type) {
+    String iri = "https://repo.metadatacenter.org/" + type.getPrefix() + "/4c4d8fc5-6c59-4e02-94f4-edb0bce84d9a";
+    CedarResourceId id = CedarResourceId.build(iri, type);
+    assertEquals(iri, id.toString());
+    assertEquals("deleting " + iri, "deleting " + id);
+  }
+
   @Test
   void anIdentifierIsNeverEqualToItsText() {
     assertFalse(CedarUserId.build(ID).equals(ID));
