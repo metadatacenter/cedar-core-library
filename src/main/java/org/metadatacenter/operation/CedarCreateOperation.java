@@ -1,5 +1,6 @@
 package org.metadatacenter.operation;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.metadatacenter.util.json.JsonMapper;
@@ -8,9 +9,9 @@ public class CedarCreateOperation implements CedarOperationDescriptor {
 
   private final Class clazz;
   private final String primaryIdAttributeName;
-  private final Object primaryIdAttributeValue;
+  private final @Nullable Object primaryIdAttributeValue;
 
-  public CedarCreateOperation(Class clazz, String primaryIdAttributeName, Object primaryIdAttributeValue) {
+  public CedarCreateOperation(Class clazz, String primaryIdAttributeName, @Nullable Object primaryIdAttributeValue) {
     this.clazz = clazz;
     this.primaryIdAttributeName = primaryIdAttributeName;
     this.primaryIdAttributeValue = primaryIdAttributeValue;
@@ -24,7 +25,7 @@ public class CedarCreateOperation implements CedarOperationDescriptor {
     return primaryIdAttributeName;
   }
 
-  public Object getPrimaryIdAttributeValue() {
+  public @Nullable Object getPrimaryIdAttributeValue() {
     return primaryIdAttributeValue;
   }
 

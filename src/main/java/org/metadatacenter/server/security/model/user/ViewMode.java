@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -19,7 +20,7 @@ public enum ViewMode {
   }
 
   @JsonCreator
-  public static ViewMode forValue(String v) {
+  public static @Nullable ViewMode forValue(String v) {
     for (ViewMode vm : ViewMode.values()) {
       if (vm.getValue().equals(v)) {
         return vm;

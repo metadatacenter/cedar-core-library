@@ -5,6 +5,7 @@ public class ResourcePermissionUserPermissionPair {
   private ResourcePermissionUser user;
   private ResourceRole role;
 
+  @SuppressWarnings("NullAway.Init")
   public ResourcePermissionUserPermissionPair() {
   }
 

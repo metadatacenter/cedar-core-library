@@ -1,5 +1,7 @@
 package org.metadatacenter.model;
 
+import org.jspecify.annotations.Nullable;
+
 public enum ServerName {
 
   GROUP("group", "CEDAR Group Server"),
@@ -35,7 +37,7 @@ public enum ServerName {
     return displayName;
   }
 
-  public static ServerName forName(String server) {
+  public static @Nullable ServerName forName(String server) {
     for (ServerName s : ServerName.values()) {
       if (s.getName().equals(server)) {
         return s;

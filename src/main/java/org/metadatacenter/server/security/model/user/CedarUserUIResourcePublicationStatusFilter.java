@@ -1,17 +1,19 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
+
 public class CedarUserUIResourcePublicationStatusFilter {
 
-  private ResourcePublicationStatusFilter publicationStatus;
+  private @Nullable ResourcePublicationStatusFilter publicationStatus;
 
   public CedarUserUIResourcePublicationStatusFilter() {
   }
 
-  public ResourcePublicationStatusFilter getPublicationStatus() {
+  public @Nullable ResourcePublicationStatusFilter getPublicationStatus() {
     return publicationStatus;
   }
 
-  public void setPublicationStatus(ResourcePublicationStatusFilter publicationStatus) {
+  public void setPublicationStatus(@Nullable ResourcePublicationStatusFilter publicationStatus) {
     this.publicationStatus = publicationStatus;
   }
 }

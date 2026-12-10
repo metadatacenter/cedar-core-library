@@ -17,6 +17,7 @@ public class CedarUserExtract implements CedarUserRepresentation {
   private String lastName;
   private String email;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarUserExtract() {
   }
 

@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -20,7 +21,7 @@ public enum CedarUserAuthSource {
   }
 
   @JsonCreator
-  public static CedarUserAuthSource forValue(String value) {
+  public static @Nullable CedarUserAuthSource forValue(String value) {
     for (CedarUserAuthSource t : values()) {
       if (t.getValue().equals(value)) {
         return t;

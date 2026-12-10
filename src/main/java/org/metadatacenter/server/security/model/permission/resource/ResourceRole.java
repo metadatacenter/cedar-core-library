@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.permission.resource;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -52,7 +53,7 @@ public enum ResourceRole {
     return requiredRole != null && precedence >= requiredRole.precedence;
   }
 
-  public static ResourceRole strongest(ResourceRole first, ResourceRole second) {
+  public static ResourceRole strongest(@Nullable ResourceRole first, ResourceRole second) {
     if (first == null) {
       return second;
     }
@@ -63,7 +64,7 @@ public enum ResourceRole {
   }
 
   @JsonCreator
-  public static ResourceRole forValue(String value) {
+  public static @Nullable ResourceRole forValue(String value) {
     if (value == null) {
       return null;
     }

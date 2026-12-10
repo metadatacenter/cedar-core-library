@@ -18,6 +18,7 @@ public class CedarGroupUser {
   private boolean administrator;
   private boolean member;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarGroupUser() {
   }
 

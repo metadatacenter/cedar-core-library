@@ -8,6 +8,7 @@ public class CategoryUserPermission extends AbstractCategoryPermission {
 
   private CedarUserExtract user;
 
+  @SuppressWarnings("NullAway.Init")
   public CategoryUserPermission() {
   }
 

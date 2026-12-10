@@ -1,13 +1,14 @@
 package org.metadatacenter.server.security.model.permission.category;
 
+import org.jspecify.annotations.Nullable;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
 /** The role and ownership that apply to one user on one category. */
-public record CategoryAuthority(CategoryRole role, boolean owner) {
+public record CategoryAuthority(@Nullable CategoryRole role, boolean owner) {
 
-  public CategoryRole highestSatisfiedRole() {
+  public @Nullable CategoryRole highestSatisfiedRole() {
     return owner ? CategoryRole.MANAGER : role;
   }
 

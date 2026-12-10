@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.auth;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.model.CedarResourceType;
 import org.metadatacenter.server.security.model.CedarObjectConstants;
 
@@ -82,7 +83,7 @@ public enum CedarPermission {
     return permissionName;
   }
 
-  public static CedarPermission getUpdateForVersionedArtifactType(CedarResourceType artifacyType) {
+  public static @Nullable CedarPermission getUpdateForVersionedArtifactType(CedarResourceType artifacyType) {
     if (artifacyType.isVersioned()) {
       if (artifacyType == CedarResourceType.FIELD) {
         return TEMPLATE_FIELD_UPDATE;
@@ -95,7 +96,7 @@ public enum CedarPermission {
     return null;
   }
 
-  public static CedarPermission getCreateForArtifactType(CedarResourceType artifactType) {
+  public static @Nullable CedarPermission getCreateForArtifactType(CedarResourceType artifactType) {
     return switch (artifactType) {
       case FIELD -> TEMPLATE_FIELD_CREATE;
       case ELEMENT -> TEMPLATE_ELEMENT_CREATE;
@@ -105,7 +106,7 @@ public enum CedarPermission {
     };
   }
 
-  public static CedarPermission getUpdateForArtifactType(CedarResourceType artifactType) {
+  public static @Nullable CedarPermission getUpdateForArtifactType(CedarResourceType artifactType) {
     return switch (artifactType) {
       case FIELD -> TEMPLATE_FIELD_UPDATE;
       case ELEMENT -> TEMPLATE_ELEMENT_UPDATE;

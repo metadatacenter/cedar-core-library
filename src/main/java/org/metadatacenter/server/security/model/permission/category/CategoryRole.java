@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.permission.category;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -43,7 +44,7 @@ public enum CategoryRole {
     return requiredRole != null && precedence >= requiredRole.precedence;
   }
 
-  public static CategoryRole strongest(CategoryRole first, CategoryRole second) {
+  public static CategoryRole strongest(@Nullable CategoryRole first, CategoryRole second) {
     if (first == null) {
       return second;
     }
@@ -54,7 +55,7 @@ public enum CategoryRole {
   }
 
   @JsonCreator
-  public static CategoryRole forValue(String value) {
+  public static @Nullable CategoryRole forValue(String value) {
     if (value == null) {
       return null;
     }

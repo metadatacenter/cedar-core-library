@@ -8,6 +8,7 @@ public class CategoryPermissionUser {
 
   private String id;
 
+  @SuppressWarnings("NullAway.Init")
   public CategoryPermissionUser() {
   }
 

@@ -8,6 +8,7 @@ public class CategoryGroupPermission extends AbstractCategoryPermission {
 
   private CedarGroupExtract group;
 
+  @SuppressWarnings("NullAway.Init")
   public CategoryGroupPermission() {
   }
 

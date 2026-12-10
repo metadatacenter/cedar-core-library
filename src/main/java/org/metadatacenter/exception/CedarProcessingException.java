@@ -1,5 +1,6 @@
 package org.metadatacenter.exception;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.http.CedarResponseStatus;
 
 /**
@@ -11,7 +12,7 @@ import org.metadatacenter.http.CedarResponseStatus;
  */
 public class CedarProcessingException extends CedarException {
 
-  public CedarProcessingException(String message, Exception sourceException) {
+  public CedarProcessingException(@Nullable String message, @Nullable Exception sourceException) {
     super(message, sourceException);
     errorPack.status(CedarResponseStatus.INTERNAL_SERVER_ERROR);
   }

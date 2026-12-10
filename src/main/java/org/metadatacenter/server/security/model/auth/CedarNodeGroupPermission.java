@@ -13,6 +13,7 @@ public class CedarNodeGroupPermission extends CedarNodePermission {
 
   private CedarGroupExtract group;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarNodeGroupPermission() {
   }
 

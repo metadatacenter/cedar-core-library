@@ -7,6 +7,7 @@ public class CedarUserSummary {
   private String id;
   private String screenName;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarUserSummary() {
   }
 

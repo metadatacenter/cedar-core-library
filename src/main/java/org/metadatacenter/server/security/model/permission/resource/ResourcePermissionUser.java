@@ -17,6 +17,7 @@ public class ResourcePermissionUser {
 
   private static final Logger log = LoggerFactory.getLogger(ResourcePermissionUser.class);
 
+  @SuppressWarnings("NullAway.Init")
   public ResourcePermissionUser() {
   }
 

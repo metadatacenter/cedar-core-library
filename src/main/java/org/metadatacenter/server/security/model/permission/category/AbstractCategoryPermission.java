@@ -4,6 +4,7 @@ public abstract class AbstractCategoryPermission {
 
   protected CategoryRole role;
 
+  @SuppressWarnings("NullAway.Init")
   public AbstractCategoryPermission() {
   }
 

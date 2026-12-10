@@ -11,6 +11,7 @@ public class ResourcePermissionsRequest {
   private List<ResourcePermissionGroupPermissionPair> groupPermissions;
 
 
+  @SuppressWarnings("NullAway.Init")
   public ResourcePermissionsRequest() {
     userPermissions = new ArrayList<>();
     groupPermissions = new ArrayList<>();

@@ -8,6 +8,7 @@ public class CedarResourceBatchAttachCategoryRequest {
   private String artifactId;
   private List<String> categoryIds;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarResourceBatchAttachCategoryRequest() {
     categoryIds = new ArrayList<>();
   }

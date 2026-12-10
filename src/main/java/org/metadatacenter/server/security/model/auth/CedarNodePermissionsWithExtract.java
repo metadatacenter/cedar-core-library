@@ -28,6 +28,7 @@ public class CedarNodePermissionsWithExtract {
   private final List<CedarNodeGroupPermission> groupPermissions;
 
 
+  @SuppressWarnings("NullAway.Init")
   public CedarNodePermissionsWithExtract() {
     userPermissions = new ArrayList<>();
     groupPermissions = new ArrayList<>();

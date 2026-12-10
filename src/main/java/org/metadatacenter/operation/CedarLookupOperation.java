@@ -1,5 +1,6 @@
 package org.metadatacenter.operation;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.metadatacenter.util.json.JsonMapper;
@@ -8,9 +9,9 @@ public class CedarLookupOperation implements CedarOperationDescriptor {
 
   private final Class clazz;
   private final String lookupAttributeName;
-  private final Object lookupAttributeValue;
+  private final @Nullable Object lookupAttributeValue;
 
-  public CedarLookupOperation(Class clazz, String lookupAttributeName, Object lookupAttributeValue) {
+  public CedarLookupOperation(Class clazz, String lookupAttributeName, @Nullable Object lookupAttributeValue) {
     this.clazz = clazz;
     this.lookupAttributeName = lookupAttributeName;
     this.lookupAttributeValue = lookupAttributeValue;
@@ -24,7 +25,7 @@ public class CedarLookupOperation implements CedarOperationDescriptor {
     return lookupAttributeName;
   }
 
-  public Object getLookupAttributeValue() {
+  public @Nullable Object getLookupAttributeValue() {
     return lookupAttributeValue;
   }
 

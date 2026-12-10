@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.auth;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -14,22 +15,22 @@ public enum NodeSharePermission {
   public static class Type {
     public static final String READ = "read";
     public static final String WRITE = "write";
-    public static final String NONE = null;
+    public static final @Nullable String NONE = null;
   }
 
-  private final String value;
+  private final @Nullable String value;
 
-  NodeSharePermission(String value) {
+  NodeSharePermission(@Nullable String value) {
     this.value = value;
   }
 
   @JsonValue
-  public String getValue() {
+  public @Nullable String getValue() {
     return value;
   }
 
   @JsonCreator
-  public static NodeSharePermission forValue(String type) {
+  public static NodeSharePermission forValue(@Nullable String type) {
     for (NodeSharePermission t : values()) {
       // Objects.equals is null-safe both ways: NONE's value is deliberately null, so a plain
       // t.getValue().equals(type) throws when the loop reaches NONE. A null or unknown input now maps

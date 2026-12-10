@@ -1,5 +1,6 @@
 package org.metadatacenter.id;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.model.CedarResourceType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +16,7 @@ public abstract class CedarFilesystemResourceId extends CedarResourceId {
     super(id);
   }
 
-  public static CedarFilesystemResourceId build(String id, CedarResourceType type) {
+  public static @Nullable CedarFilesystemResourceId build(String id, CedarResourceType type) {
     switch (type) {
       case FOLDER:
         return CedarFolderId.build(id);

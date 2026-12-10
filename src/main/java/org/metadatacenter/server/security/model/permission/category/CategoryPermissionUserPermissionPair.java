@@ -5,6 +5,7 @@ public class CategoryPermissionUserPermissionPair {
   private CategoryPermissionUser user;
   private CategoryRole role;
 
+  @SuppressWarnings("NullAway.Init")
   public CategoryPermissionUserPermissionPair() {
   }
 

@@ -1,5 +1,6 @@
 package org.metadatacenter.error;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonValue;
 import org.metadatacenter.http.CedarResponseStatus;
 
@@ -16,16 +17,17 @@ public enum CedarErrorType {
   SERVER_ERROR("server", CedarResponseStatus.INTERNAL_SERVER_ERROR),
   VALIDATION_ERROR("validationError", CedarResponseStatus.BAD_REQUEST);
 
-  private final String value;
+  // NONE has no value.
+  private final @Nullable String value;
   private final CedarResponseStatus status;
 
-  CedarErrorType(String value, CedarResponseStatus status) {
+  CedarErrorType(@Nullable String value, CedarResponseStatus status) {
     this.value = value;
     this.status = status;
   }
 
   @JsonValue
-  public String getValue() {
+  public @Nullable String getValue() {
     return value;
   }
 

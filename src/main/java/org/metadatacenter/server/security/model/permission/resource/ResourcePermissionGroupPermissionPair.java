@@ -5,6 +5,7 @@ public class ResourcePermissionGroupPermissionPair {
   private ResourcePermissionGroup group;
   private ResourceRole role;
 
+  @SuppressWarnings("NullAway.Init")
   public ResourcePermissionGroupPermissionPair() {
   }
 

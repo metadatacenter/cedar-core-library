@@ -1,5 +1,6 @@
 package org.metadatacenter.model;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.server.security.model.permission.category.CategoryRole;
 import org.metadatacenter.server.security.model.permission.resource.ResourceRole;
 
@@ -40,11 +41,12 @@ public enum RelationLabel {
   }
 
   private final String value;
-  private final ResourceRole resourceRole;
-  private final CategoryRole categoryRole;
+  // The role a permission relation grants, for the relations that grant one.
+  private final @Nullable ResourceRole resourceRole;
+  private final @Nullable CategoryRole categoryRole;
 
-  RelationLabel(String value, ResourceRole resourceRole,
-                CategoryRole categoryRole) {
+  RelationLabel(String value, @Nullable ResourceRole resourceRole,
+                @Nullable CategoryRole categoryRole) {
     this.value = value;
     this.resourceRole = resourceRole;
     this.categoryRole = categoryRole;
@@ -54,15 +56,15 @@ public enum RelationLabel {
     return value;
   }
 
-  public CategoryRole getCategoryRole() {
+  public @Nullable CategoryRole getCategoryRole() {
     return categoryRole;
   }
 
-  public ResourceRole getResourceRole() {
+  public @Nullable ResourceRole getResourceRole() {
     return resourceRole;
   }
 
-  public static RelationLabel forValue(String type) {
+  public static @Nullable RelationLabel forValue(String type) {
     for (RelationLabel t : values()) {
       if (t.getValue().equals(type)) {
         return t;
@@ -71,7 +73,7 @@ public enum RelationLabel {
     return null;
   }
 
-  public static RelationLabel forResourceRole(ResourceRole role) {
+  public static @Nullable RelationLabel forResourceRole(ResourceRole role) {
     if (role == null) {
       return null;
     }
@@ -82,7 +84,7 @@ public enum RelationLabel {
     };
   }
 
-  public static RelationLabel forCategoryRole(CategoryRole role) {
+  public static @Nullable RelationLabel forCategoryRole(CategoryRole role) {
     if (role == null) {
       return null;
     }

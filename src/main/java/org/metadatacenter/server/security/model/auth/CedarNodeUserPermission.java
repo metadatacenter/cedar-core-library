@@ -13,6 +13,7 @@ public class CedarNodeUserPermission extends CedarNodePermission {
 
   private CedarUserExtract user;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarNodeUserPermission() {
   }
 

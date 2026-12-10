@@ -1,5 +1,6 @@
 package org.metadatacenter.id;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.model.CedarResourceType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,7 @@ public abstract class CedarResourceId {
 
   private static final Logger log = LoggerFactory.getLogger(CedarResourceId.class);
 
+  @SuppressWarnings("NullAway.Init")
   protected CedarResourceId() {
   }
 
@@ -19,7 +21,7 @@ public abstract class CedarResourceId {
     this.id = id;
   }
 
-  public static CedarResourceId build(String id, CedarResourceType type) {
+  public static @Nullable CedarResourceId build(String id, CedarResourceType type) {
     switch (type) {
       case FOLDER:
         return CedarFolderId.build(id);

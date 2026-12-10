@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.auth;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import org.metadatacenter.error.CedarErrorKey;
 import org.metadatacenter.model.CedarResourceType;
@@ -21,20 +22,21 @@ import java.util.Set;
     "canMakeNotOpen"
 })
 public class CurrentUserResourcePermissions {
-  private ResourceRole role;
+  // No role when the user holds none on the target, and no error key unless the action is refused.
+  private @Nullable ResourceRole role;
   private Set<ResourceCapability> capabilities = Collections.emptySet();
   private Set<ResourceAction> availableActions = Collections.emptySet();
 
   private boolean owner;
 
-  private CedarErrorKey createDraftErrorKey;
-  private CedarErrorKey publishErrorKey;
+  private @Nullable CedarErrorKey createDraftErrorKey;
+  private @Nullable CedarErrorKey publishErrorKey;
 
-  public ResourceRole getRole() {
+  public @Nullable ResourceRole getRole() {
     return role;
   }
 
-  public void setRole(ResourceRole role) {
+  public void setRole(@Nullable ResourceRole role) {
     this.role = role;
   }
 
@@ -74,7 +76,7 @@ public class CurrentUserResourcePermissions {
     setCapabilities(capabilities);
   }
 
-  public ResourceRole getCurrentUserRole() {
+  public @Nullable ResourceRole getCurrentUserRole() {
     return role;
   }
 
@@ -165,19 +167,19 @@ public class CurrentUserResourcePermissions {
     return availableActions.contains(ResourceAction.DISABLE_OPENVIEW);
   }
 
-  public CedarErrorKey getCreateDraftErrorKey() {
+  public @Nullable CedarErrorKey getCreateDraftErrorKey() {
     return createDraftErrorKey;
   }
 
-  public void setCreateDraftErrorKey(CedarErrorKey createDraftErrorKey) {
+  public void setCreateDraftErrorKey(@Nullable CedarErrorKey createDraftErrorKey) {
     this.createDraftErrorKey = createDraftErrorKey;
   }
 
-  public CedarErrorKey getPublishErrorKey() {
+  public @Nullable CedarErrorKey getPublishErrorKey() {
     return publishErrorKey;
   }
 
-  public void setPublishErrorKey(CedarErrorKey publishErrorKey) {
+  public void setPublishErrorKey(@Nullable CedarErrorKey publishErrorKey) {
     this.publishErrorKey = publishErrorKey;
   }
 

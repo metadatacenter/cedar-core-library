@@ -1,9 +1,11 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
+
 public class CedarUserUIInfoPanel {
 
   private boolean opened;
-  private CedarUserInfoPanelTab activeTab;
+  private @Nullable CedarUserInfoPanelTab activeTab;
 
   public CedarUserUIInfoPanel() {
   }
@@ -16,11 +18,11 @@ public class CedarUserUIInfoPanel {
     this.opened = opened;
   }
 
-  public CedarUserInfoPanelTab getActiveTab() {
+  public @Nullable CedarUserInfoPanelTab getActiveTab() {
     return activeTab;
   }
 
-  public void setActiveTab(CedarUserInfoPanelTab activeTab) {
+  public void setActiveTab(@Nullable CedarUserInfoPanelTab activeTab) {
     this.activeTab = activeTab;
   }
 }

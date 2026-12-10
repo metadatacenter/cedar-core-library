@@ -1,5 +1,6 @@
 package org.metadatacenter.server.security.model.user;
 
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.metadatacenter.id.CedarUserId;
@@ -35,8 +36,10 @@ public class CedarUser implements CedarUserRepresentation {
 
   private CedarUserUIPreferences uiPreferences;
 
-  private CedarUserAuthSource authSource;
+  // Set when a request authenticates the user; a user read from storage carries none.
+  private @Nullable CedarUserAuthSource authSource;
 
+  @SuppressWarnings("NullAway.Init")
   public CedarUser() {
     this.apiKeys = new ArrayList<>();
     this.roles = new ArrayList<>();
@@ -122,16 +125,16 @@ public class CedarUser implements CedarUserRepresentation {
   }
 
   @JsonIgnore
-  public CedarUserAuthSource getAuthSource() {
+  public @Nullable CedarUserAuthSource getAuthSource() {
     return authSource;
   }
 
-  public void setAuthSource(CedarUserAuthSource authSource) {
+  public void setAuthSource(@Nullable CedarUserAuthSource authSource) {
     this.authSource = authSource;
   }
 
   @JsonIgnore
-  public String getFirstActiveApiKey() {
+  public @Nullable String getFirstActiveApiKey() {
     if (apiKeys != null && !apiKeys.isEmpty()) {
       for (CedarUserApiKey k : apiKeys) {
         if (k.isEnabled()) {
@@ -143,7 +146,7 @@ public class CedarUser implements CedarUserRepresentation {
   }
 
   @JsonIgnore
-  public String getFirstApiKeyAuthHeader() {
+  public @Nullable String getFirstApiKeyAuthHeader() {
     String apiKey = this.getFirstActiveApiKey();
     if (apiKey != null) {
       return HTTP_AUTH_HEADER_APIKEY_PREFIX + apiKey;
