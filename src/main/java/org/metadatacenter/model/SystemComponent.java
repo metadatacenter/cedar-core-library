@@ -31,7 +31,7 @@ public enum SystemComponent {
   INFRA_NEO4J("infra-neo4j"),
   INFRA_CA("infra-ca"),
   INFRA_DOCKER("infra-docker"),
-  KEYCLOAK_SERVER("keycloak-server"), // Keycloak itself: its datasource, ports and CA, from standalone.xml
+  KEYCLOAK_SERVER("keycloak-server"), // Keycloak itself: its datasource, ports and CA, from keycloak.conf and its environment
   KEYCLOAK_EVENT_LISTENER("keycloak-event-listener"), // the CEDAR listener deployed into Keycloak
   CEDAR_CLI("cedar-cli"), // the Python CLI: build, release and mode management
   UTIL_BIN("util-bin"), // shell scripts in cedar-development/bin/util
