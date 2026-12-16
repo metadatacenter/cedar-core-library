@@ -24,6 +24,8 @@ public abstract class CedarSchemaArtifactId extends CedarArtifactId {
         return CedarElementId.build(id);
       case TEMPLATE:
         return CedarTemplateId.build(id);
+      case VALUE_CONSTRAINT:
+        return CedarValueConstraintId.build(id);
       default:
         break;
     }

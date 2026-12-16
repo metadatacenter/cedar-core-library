@@ -229,9 +229,10 @@ class ResourcePermissionModelTest {
   }
 
   /**
-   * Listing, creating in, copying into and moving into apply only to a folder. Every other
-   * capability applies to a folder and to every artifact type, and none applies to a user, a group
-   * or a category.
+   * Listing, creating in, copying into and moving into apply only to a folder. OpenView applies to a
+   * folder and to the four original artifact types, and not to a value constraint, which has no public
+   * view. Every other capability applies to a folder and to every artifact type. None applies to a
+   * user, a group or a category.
    */
   @ParameterizedTest
   @EnumSource(ResourceCapability.class)
@@ -239,10 +240,16 @@ class ResourcePermissionModelTest {
     Set<ResourceCapability> folderOnly = Set.of(ResourceCapability.LIST_FOLDER_CONTENTS,
         ResourceCapability.CREATE_IN_FOLDER, ResourceCapability.COPY_INTO_FOLDER,
         ResourceCapability.MOVE_INTO_FOLDER);
-    Set<CedarResourceType> expected = folderOnly.contains(capability)
-        ? Set.of(CedarResourceType.FOLDER)
-        : Set.of(CedarResourceType.FOLDER, CedarResourceType.FIELD, CedarResourceType.ELEMENT,
-            CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE);
+    Set<CedarResourceType> expected;
+    if (folderOnly.contains(capability)) {
+      expected = Set.of(CedarResourceType.FOLDER);
+    } else if (capability == ResourceCapability.MANAGE_OPENVIEW) {
+      expected = Set.of(CedarResourceType.FOLDER, CedarResourceType.FIELD, CedarResourceType.ELEMENT,
+          CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE);
+    } else {
+      expected = Set.of(CedarResourceType.FOLDER, CedarResourceType.FIELD, CedarResourceType.ELEMENT,
+          CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE, CedarResourceType.VALUE_CONSTRAINT);
+    }
 
     assertEquals(expected, capability.getSupportedResourceTypes());
     for (CedarResourceType type : CedarResourceType.values()) {
@@ -372,7 +379,17 @@ class ResourcePermissionModelTest {
     }
     addAuthorityRows(rows, CedarResourceType.FOLDER, noCapabilities, folderViewer, folderEditor,
         folderManager, folderOwner);
+    // A value constraint follows the field's Viewer, Editor, Manager and owner grants without OpenView.
+    addAuthorityRows(rows, CedarResourceType.VALUE_CONSTRAINT, noCapabilities, artifactViewer, artifactEditor,
+        without(artifactManager, ResourceCapability.MANAGE_OPENVIEW),
+        without(artifactOwner, ResourceCapability.MANAGE_OPENVIEW));
     return rows.build();
+  }
+
+  private static Set<ResourceCapability> without(Set<ResourceCapability> capabilities, ResourceCapability removed) {
+    EnumSet<ResourceCapability> copy = EnumSet.copyOf(capabilities);
+    copy.remove(removed);
+    return Set.copyOf(copy);
   }
 
   private static void addAuthorityRows(Stream.Builder<Arguments> rows,
@@ -404,7 +421,8 @@ class ResourcePermissionModelTest {
     Stream.Builder<Arguments> rows = Stream.builder();
     for (CedarResourceType resourceType : List.of(
         CedarResourceType.TEMPLATE, CedarResourceType.ELEMENT,
-        CedarResourceType.FIELD, CedarResourceType.INSTANCE, CedarResourceType.FOLDER)) {
+        CedarResourceType.FIELD, CedarResourceType.INSTANCE, CedarResourceType.FOLDER,
+        CedarResourceType.VALUE_CONSTRAINT)) {
       for (ResourceRole role : ResourceRole.values()) {
         addActionRows(rows, resourceType, role, false);
       }
@@ -419,7 +437,9 @@ class ResourcePermissionModelTest {
                                     ResourceRole role,
                                     boolean owner) {
     boolean readable = owner || role != null;
-    boolean canManageOpenView = owner || role == ResourceRole.MANAGER;
+    // A value constraint is never offered OpenView, and is never populated: only a template is.
+    boolean canManageOpenView = (owner || role == ResourceRole.MANAGER)
+        && resourceType != CedarResourceType.VALUE_CONSTRAINT;
     EnumSet<ResourceAction> closedActions = EnumSet.noneOf(ResourceAction.class);
     EnumSet<ResourceAction> openActions = EnumSet.noneOf(ResourceAction.class);
     if (readable && resourceType != CedarResourceType.FOLDER) {
@@ -620,6 +640,30 @@ class ResourcePermissionModelTest {
         Arguments.of(folder, true, false, grants, Set.of()),
         Arguments.of(folder, true, false, all, protectedFolderAll),
         Arguments.of(folder, true, true, all, protectedFolderAll));
+  }
+
+  /**
+   * An administrator's write permission reaches a value constraint as it reaches a field, except for
+   * OpenView. The administrative path must not reopen a capability the type excludes.
+   */
+  @Test
+  void administrativePermissionsGiveAValueConstraintNoOpenView() {
+    CedarUser administrator = userWithPermissions(
+        CedarPermission.READ_NOT_READABLE_NODE,
+        CedarPermission.WRITE_NOT_WRITABLE_NODE,
+        CedarPermission.UPDATE_PERMISSION_NOT_WRITABLE_NODE);
+
+    Set<ResourceCapability> capabilities = ResourceCapabilityPolicy.evaluate(new ResourceAuthority(null, false),
+        ResourceAccessContext.ordinary(CedarResourceType.VALUE_CONSTRAINT), administrator);
+
+    assertEquals(Set.of(
+        ResourceCapability.READ_RESOURCE,
+        ResourceCapability.UPDATE_RESOURCE,
+        ResourceCapability.DELETE_RESOURCE,
+        ResourceCapability.MOVE_RESOURCE,
+        ResourceCapability.MANAGE_GRANTS), capabilities);
+    assertEquals(Set.of(ResourceAction.COPY_FROM_RESOURCE),
+        ResourceActionPolicy.evaluate(CedarResourceType.VALUE_CONSTRAINT, capabilities, false));
   }
 
   @ParameterizedTest

@@ -26,6 +26,8 @@ public abstract class CedarArtifactId extends CedarFilesystemResourceId {
         return new CedarTemplateId(id);
       case INSTANCE:
         return new CedarTemplateInstanceId(id);
+      case VALUE_CONSTRAINT:
+        return new CedarValueConstraintId(id);
       default:
         break;
     }

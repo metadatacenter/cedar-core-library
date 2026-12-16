@@ -18,7 +18,12 @@ public enum CedarResourceType {
   CATEGORY(Types.CATEGORY, Prefix.CATEGORIES, null, CedarCategoryId.class),
   MESSAGE(Types.MESSAGE, Prefix.MESSAGES, null, null),
   USERMESSAGE(Types.USERMESSAGE, Prefix.USERMESSAGES, null, null),
-  PROCESS(Types.PROCESS_TYPE, Prefix.PROCESS_TYPES, null, null);
+  PROCESS(Types.PROCESS_TYPE, Prefix.PROCESS_TYPES, null, null),
+  // A standalone, versioned definition of the values one answer admits. It is a schema artifact with
+  // its own identity, lifecycle and grants, and never a field, a template child or an instance. It is
+  // declared last so that adding it moves no existing constant's ordinal.
+  VALUE_CONSTRAINT(Types.VALUE_CONSTRAINT, Prefix.VALUE_CONSTRAINTS, AtType.VALUE_CONSTRAINT,
+      CedarValueConstraintId.class);
 
   public static class Types {
     public static final String FOLDER = "folder";
@@ -34,6 +39,7 @@ public enum CedarResourceType {
     public static final String USERMESSAGE = "user-message";
     public static final String PROCESS_TYPE = "process-type";
     public static final String CATEGORY = "category";
+    public static final String VALUE_CONSTRAINT = "value-constraint";
   }
 
   public static class Prefix {
@@ -50,6 +56,7 @@ public enum CedarResourceType {
     public static final String USERMESSAGES = "user-messages";
     public static final String PROCESS_TYPES = "process-types";
     public static final String CATEGORIES = "categories";
+    public static final String VALUE_CONSTRAINTS = "value-constraints";
   }
 
   public static class AtType {
@@ -61,6 +68,7 @@ public enum CedarResourceType {
     // prefix and there is no separate resource type for it. It needs its own '@type' only because the
     // meta-schemas give it one.
     public static final String STATIC_FIELD = AT_TYPE_PREFIX + "StaticTemplateField";
+    public static final String VALUE_CONSTRAINT = AT_TYPE_PREFIX + "ValueConstraint";
   }
 
   private final String value;
@@ -138,9 +146,20 @@ public enum CedarResourceType {
 
 
   public boolean isVersioned() {
-    return this == ELEMENT || this == TEMPLATE || this == FIELD;
+    return this == ELEMENT || this == TEMPLATE || this == FIELD || this == VALUE_CONSTRAINT;
   }
 
+  /**
+   * Whether an artifact of this type can be embedded as a child of a template or an element. A value
+   * constraint is a schema artifact, but a field refers to it by identity and version rather than
+   * containing it, so a reader that descends into children by their {@code @type} must not treat one
+   * as a child.
+   */
+  public boolean canBeSchemaArtifactChild() {
+    return this == FIELD || this == ELEMENT;
+  }
+
+  // A DOI is minted only for the types the bridge supports. A value constraint is deliberately excluded.
   public boolean supportsDOI() {
     return this == INSTANCE || this == TEMPLATE;
   }

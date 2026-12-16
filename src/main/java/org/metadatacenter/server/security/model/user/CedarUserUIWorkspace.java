@@ -25,7 +25,7 @@ public class CedarUserUIWorkspace {
   @JsonFormat(with = JsonFormat.Feature.READ_UNKNOWN_ENUM_VALUES_AS_NULL)
   @JsonSetter(contentNulls = Nulls.SKIP)
   @ArraySchema(schema = @Schema(type = "string",
-      allowableValues = {"folder", "field", "element", "template", "instance"}))
+      allowableValues = {"folder", "field", "element", "template", "instance", "value-constraint"}))
   private List<CedarResourceType> resourceTypes = new ArrayList<>();
 
   // The last-modified range, or null for any date. The bounds apply only to a custom range.
