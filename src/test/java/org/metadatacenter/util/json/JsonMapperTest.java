@@ -27,6 +27,26 @@ public class JsonMapperTest {
       List.of(JsonMapper.STRICT_MAPPER, JsonMapper.TOLERANT_MAPPER, JsonMapper.PRETTY_MAPPER);
 
   @Test
+  public void booleanAnswersDefaultsAndBlanksSurviveRawDocumentTransport() throws Exception {
+    String document = """
+        {"_valueConstraints":{"booleanType":"xsd:boolean","defaultValue":false},
+         "samples":[{"@type":"xsd:boolean","@value":false},{"@type":"xsd:boolean","@value":null},
+                    {"@type":"xsd:boolean","@value":true}],
+         "text":{"@value":"false"},"number":{"@value":0},"missing":{}}
+        """;
+    for (ObjectMapper mapper : MAPPERS) {
+      var tree = mapper.readTree(mapper.writeValueAsBytes(mapper.readTree(document).deepCopy()));
+      Assertions.assertEquals(Boolean.FALSE, mapper.treeToValue(tree.at("/_valueConstraints/defaultValue"), Object.class));
+      Assertions.assertEquals(Boolean.FALSE, mapper.treeToValue(tree.at("/samples/0/@value"), Object.class));
+      Assertions.assertTrue(tree.at("/samples/1/@value").isNull());
+      Assertions.assertEquals(Boolean.TRUE, mapper.treeToValue(tree.at("/samples/2/@value"), Object.class));
+      Assertions.assertEquals("false", tree.at("/text/@value").textValue());
+      Assertions.assertTrue(tree.at("/number/@value").isIntegralNumber());
+      Assertions.assertTrue(tree.at("/missing/@value").isMissingNode());
+    }
+  }
+
+  @Test
   public void rawDocumentsRejectAmbiguityAndKeepExactNumbers() throws Exception {
     for (ObjectMapper mapper : MAPPERS) {
       Assertions.assertThrows(java.io.IOException.class, () -> mapper.readTree("{\"x\":1,\"x\":2}"));
