@@ -95,6 +95,7 @@ public enum CedarErrorReasonKey {
 
   /** Map diagnostics supplied by the artifact and validation libraries without exposing arbitrary text. */
   public static CedarErrorReasonKey fromCode(@Nullable String code) {
+    if ("unsupportedOperator".equals(code)) return UNSUPPORTED_OPERATOR;
     for (var reason : values()) {
       if (code != null && code.equals(reason.value)) return reason;
     }

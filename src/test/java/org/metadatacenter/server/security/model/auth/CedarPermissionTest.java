@@ -73,6 +73,10 @@ class CedarPermissionTest {
     assertEquals("permission_value-constraint_read", CedarPermission.VALUE_CONSTRAINT_READ.getPermissionName());
     assertEquals("permission_value-constraint_update", CedarPermission.VALUE_CONSTRAINT_UPDATE.getPermissionName());
     assertEquals("permission_value-constraint_delete", CedarPermission.VALUE_CONSTRAINT_DELETE.getPermissionName());
+    assertEquals(org.metadatacenter.error.CedarErrorReasonKey.UNSUPPORTED_OPERATOR,
+        org.metadatacenter.error.CedarErrorReasonKey.fromCode("unsupportedOperator"));
+    assertEquals(org.metadatacenter.error.CedarErrorReasonKey.UNSUPPORTED_OPERATOR,
+        org.metadatacenter.error.CedarErrorReasonKey.fromCode("unsupported-operator"));
   }
 
   /** Adding the value-constraint permissions renamed none of the permissions users already hold. */

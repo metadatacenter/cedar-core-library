@@ -26,8 +26,8 @@ public enum CedarPermission {
   TEMPLATE_INSTANCE_UPDATE(CedarResourceType.Types.INSTANCE, CedarObjectConstants.ACCESS_UPDATE),
   TEMPLATE_INSTANCE_DELETE(CedarResourceType.Types.INSTANCE, CedarObjectConstants.ACCESS_DELETE),
 
-  // Stored by name in each user record, as "permission_value-constraint_<access>". A role grants these
-  // only after the integration's role and grant migration adds them; no existing role holds them.
+  // Stored by name in each user record, as "permission_value-constraint_<access>". Granted to
+  // template creators (new accounts via role defaults; existing accounts via the permission upgrade task).
   VALUE_CONSTRAINT_CREATE(CedarResourceType.Types.VALUE_CONSTRAINT, CedarObjectConstants.ACCESS_CREATE),
   VALUE_CONSTRAINT_READ(CedarResourceType.Types.VALUE_CONSTRAINT, CedarObjectConstants.ACCESS_READ),
   VALUE_CONSTRAINT_UPDATE(CedarResourceType.Types.VALUE_CONSTRAINT, CedarObjectConstants.ACCESS_UPDATE),
