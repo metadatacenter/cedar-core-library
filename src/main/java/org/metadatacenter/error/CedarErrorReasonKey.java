@@ -25,6 +25,7 @@ public enum CedarErrorReasonKey {
   BINDING_WRITES_DISABLED("bindingWritesDisabled"),
   COMPACT_BODY("compactBody"),
   COMPACT_NEEDS_YAML("compactNeedsYaml"),
+  COMPOSITION_DISABLED("compositionDisabled"),
   DEFINITION_WRITES_DISABLED("definitionWritesDisabled"),
   DEPENDENCY_LIMIT("dependency-limit"),
   DEPENDENCY_UNAVAILABLE("dependency-unavailable"),
