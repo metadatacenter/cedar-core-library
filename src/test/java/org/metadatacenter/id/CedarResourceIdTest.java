@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The servers turn an identifier string and a resource type into a typed identifier through these
@@ -27,11 +28,13 @@ class CedarResourceIdTest {
   private static final String ID = "https://repo.example.org/any/0f5a3b0e-6f1a-4d1b-9c2e-1a2b3c4d5e6f";
 
   private static final Set<CedarResourceType> FILESYSTEM = Set.of(CedarResourceType.FOLDER,
-      CedarResourceType.FIELD, CedarResourceType.ELEMENT, CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE);
+      CedarResourceType.FIELD, CedarResourceType.ELEMENT, CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE,
+      CedarResourceType.VALUE_CONSTRAINT);
   private static final Set<CedarResourceType> ARTIFACTS = Set.of(CedarResourceType.FIELD,
-      CedarResourceType.ELEMENT, CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE);
+      CedarResourceType.ELEMENT, CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE,
+      CedarResourceType.VALUE_CONSTRAINT);
   private static final Set<CedarResourceType> SCHEMA_ARTIFACTS = Set.of(CedarResourceType.FIELD,
-      CedarResourceType.ELEMENT, CedarResourceType.TEMPLATE);
+      CedarResourceType.ELEMENT, CedarResourceType.TEMPLATE, CedarResourceType.VALUE_CONSTRAINT);
 
   @ParameterizedTest
   @EnumSource(CedarResourceType.class)
@@ -77,6 +80,7 @@ class CedarResourceIdTest {
       "https://repo.metadatacenter.org/template-elements/0f5a3b0e-6f1a-4d1b-9c2e-1a2b3c4d5e6f,https,repo.metadatacenter.org,ELEMENT",
       "https://repo.metadatacenter.org/template-fields/0f5a3b0e-6f1a-4d1b-9c2e-1a2b3c4d5e6f,https,repo.metadatacenter.org,FIELD",
       "https://repo.metadatacenter.org/template-instances/0f5a3b0e-6f1a-4d1b-9c2e-1a2b3c4d5e6f,https,repo.metadatacenter.org,INSTANCE",
+      "https://repo.metadatacenter.org/value-constraints/0f5a3b0e-6f1a-4d1b-9c2e-1a2b3c4d5e6f,https,repo.metadatacenter.org,VALUE_CONSTRAINT",
       "https://repo.metadatacenter.orgx/folders/0f5a3b0e-6f1a-4d1b-9c2e-1a2b3c4d5e6f,https,repo.metadatacenter.orgx,FOLDER",
       "http://metadatacenter.org/users/0f5a3b0e-6f1a-4d1b-9c2e-1a2b3c4d5e6f,http,metadatacenter.org,USER"})
   void aCedarIriSplitsIntoItsPartsAndPrintsBackUnchanged(String iri, String protocol, String serverName,
@@ -112,6 +116,43 @@ class CedarResourceIdTest {
   }
 
   /**
+   * A field's IRI never reads as a value constraint, and the reverse. A binding that names a field
+   * where a value constraint is expected is refused on the type the IRI carries.
+   */
+  @Test
+  void aFieldIriAndAValueConstraintIriKeepTheirOwnTypes() {
+    String uuid = "10000000-0000-4000-8000-000000000001";
+
+    CedarFQResourceId field = CedarFQResourceId.build("https://repo.metadatacenter.org/template-fields/" + uuid);
+    CedarFQResourceId constraint = CedarFQResourceId.build("https://repo.metadatacenter.org/value-constraints/" + uuid);
+
+    assertSame(CedarResourceType.FIELD, field.getType());
+    assertSame(CedarResourceType.VALUE_CONSTRAINT, constraint.getType());
+    assertNull(CedarFQResourceId.build("https://repo.metadatacenter.org/value-domains/" + uuid),
+        "an experimental collection name is not a value-constraint collection");
+    assertNull(CedarFQResourceId.build("https://repo.metadatacenter.org/valueConstraints/" + uuid));
+  }
+
+  /**
+   * A value constraint's identifier is a schema-artifact identifier and never a field identifier, so a
+   * field-only code path cannot accept one by a cast.
+   */
+  @Test
+  void aValueConstraintIdentifierIsASchemaArtifactIdentifierAndNotAFieldIdentifier() {
+    CedarResourceId id = CedarResourceId.build(ID, CedarResourceType.VALUE_CONSTRAINT);
+
+    assertTrue(id instanceof CedarValueConstraintId);
+    assertTrue(id instanceof CedarSchemaArtifactId);
+    assertTrue(id instanceof CedarArtifactId);
+    assertFalse(id instanceof CedarFieldId);
+    assertFalse(id instanceof CedarInstanceArtifactId);
+    assertNull(CedarInstanceArtifactId.build(ID, CedarResourceType.VALUE_CONSTRAINT));
+    assertSame(id, ((CedarFilesystemResourceId) id).asArtifactId());
+    assertEquals(CedarValueConstraintId.build(ID), CedarFieldId.build(ID),
+        "identifiers compare by IRI, so the type is checked separately from equality");
+  }
+
+  /**
    * An identifier is its IRI, whatever class carries it: a caller that builds an untyped identifier
    * and one that builds a typed identifier for the same resource hold equal identifiers. Equality is
    * symmetric and agrees with the hash code, so a set or map treats every class alike. A user's IRI
@@ -143,7 +184,7 @@ class CedarResourceIdTest {
   /** A log line or message that names a resource prints the resource's identifier. */
   @ParameterizedTest
   @EnumSource(value = CedarResourceType.class, names = {"FOLDER", "FIELD", "ELEMENT", "TEMPLATE", "INSTANCE",
-      "CATEGORY", "GROUP", "USER"})
+      "CATEGORY", "GROUP", "USER", "VALUE_CONSTRAINT"})
   void anIdentifierPrintsAsItsIri(CedarResourceType type) {
     String iri = "https://repo.metadatacenter.org/" + type.getPrefix() + "/4c4d8fc5-6c59-4e02-94f4-edb0bce84d9a";
     CedarResourceId id = CedarResourceId.build(iri, type);

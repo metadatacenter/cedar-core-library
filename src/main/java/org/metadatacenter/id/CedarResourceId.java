@@ -33,6 +33,8 @@ public abstract class CedarResourceId {
         return CedarTemplateId.build(id);
       case INSTANCE:
         return CedarTemplateInstanceId.build(id);
+      case VALUE_CONSTRAINT:
+        return CedarValueConstraintId.build(id);
       case CATEGORY:
         return CedarCategoryId.build(id);
       case GROUP:

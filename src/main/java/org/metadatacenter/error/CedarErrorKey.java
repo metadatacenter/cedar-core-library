@@ -31,6 +31,12 @@ public enum CedarErrorKey {
   TEMPLATE_INSTANCE_NOT_UPDATED("templateInstanceNotUpdated"),
   TEMPLATE_INSTANCES_NOT_LISTED("templateInstancesNotListed"),
 
+  VALUE_CONSTRAINT_NOT_CREATED("valueConstraintNotCreated"),
+  VALUE_CONSTRAINT_NOT_FOUND("valueConstraintNotFound"),
+  VALUE_CONSTRAINT_NOT_DELETED("valueConstraintNotDeleted"),
+  VALUE_CONSTRAINT_NOT_UPDATED("valueConstraintNotUpdated"),
+  VALUE_CONSTRAINTS_NOT_LISTED("valueConstraintsNotListed"),
+
   NO_READ_ACCESS_TO_RESOURCE("noReadAccessToResource"),
   NO_WRITE_ACCESS_TO_RESOURCE("noWriteAccessToResource"),
 
@@ -48,6 +54,9 @@ public enum CedarErrorKey {
 
   NO_READ_ACCESS_TO_TEMPLATE_INSTANCE("noReadAccessToTemplateInstance"),
   NO_WRITE_ACCESS_TO_TEMPLATE_INSTANCE("noWriteAccessToTemplateInstance"),
+
+  NO_READ_ACCESS_TO_VALUE_CONSTRAINT("noReadAccessToValueConstraint"),
+  NO_WRITE_ACCESS_TO_VALUE_CONSTRAINT("noWriteAccessToValueConstraint"),
 
   NO_READ_ACCESS_TO_ARTIFACT("noReadAccessToArtifact"),
   NO_WRITE_ACCESS_TO_ARTIFACT("noWriteAccessToArtifact"),

@@ -26,6 +26,13 @@ public enum CedarPermission {
   TEMPLATE_INSTANCE_UPDATE(CedarResourceType.Types.INSTANCE, CedarObjectConstants.ACCESS_UPDATE),
   TEMPLATE_INSTANCE_DELETE(CedarResourceType.Types.INSTANCE, CedarObjectConstants.ACCESS_DELETE),
 
+  // Stored by name in each user record, as "permission_value-constraint_<access>". Granted to
+  // template creators (new accounts via role defaults; existing accounts via the permission upgrade task).
+  VALUE_CONSTRAINT_CREATE(CedarResourceType.Types.VALUE_CONSTRAINT, CedarObjectConstants.ACCESS_CREATE),
+  VALUE_CONSTRAINT_READ(CedarResourceType.Types.VALUE_CONSTRAINT, CedarObjectConstants.ACCESS_READ),
+  VALUE_CONSTRAINT_UPDATE(CedarResourceType.Types.VALUE_CONSTRAINT, CedarObjectConstants.ACCESS_UPDATE),
+  VALUE_CONSTRAINT_DELETE(CedarResourceType.Types.VALUE_CONSTRAINT, CedarObjectConstants.ACCESS_DELETE),
+
   FOLDER_CREATE(CedarResourceType.Types.FOLDER, CedarObjectConstants.ACCESS_CREATE),
   FOLDER_READ(CedarResourceType.Types.FOLDER, CedarObjectConstants.ACCESS_READ),
   FOLDER_UPDATE(CedarResourceType.Types.FOLDER, CedarObjectConstants.ACCESS_UPDATE),
@@ -91,6 +98,8 @@ public enum CedarPermission {
         return TEMPLATE_ELEMENT_UPDATE;
       } else if (artifacyType == CedarResourceType.TEMPLATE) {
         return TEMPLATE_UPDATE;
+      } else if (artifacyType == CedarResourceType.VALUE_CONSTRAINT) {
+        return VALUE_CONSTRAINT_UPDATE;
       }
     }
     return null;
@@ -102,6 +111,7 @@ public enum CedarPermission {
       case ELEMENT -> TEMPLATE_ELEMENT_CREATE;
       case TEMPLATE -> TEMPLATE_CREATE;
       case INSTANCE -> TEMPLATE_INSTANCE_CREATE;
+      case VALUE_CONSTRAINT -> VALUE_CONSTRAINT_CREATE;
       default -> null;
     };
   }
@@ -112,6 +122,7 @@ public enum CedarPermission {
       case ELEMENT -> TEMPLATE_ELEMENT_UPDATE;
       case TEMPLATE -> TEMPLATE_UPDATE;
       case INSTANCE -> TEMPLATE_INSTANCE_UPDATE;
+      case VALUE_CONSTRAINT -> VALUE_CONSTRAINT_UPDATE;
       default -> null;
     };
   }

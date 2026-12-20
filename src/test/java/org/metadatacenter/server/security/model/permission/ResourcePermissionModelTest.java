@@ -229,9 +229,8 @@ class ResourcePermissionModelTest {
   }
 
   /**
-   * Listing, creating in, copying into and moving into apply only to a folder. Every other
-   * capability applies to a folder and to every artifact type, and none applies to a user, a group
-   * or a category.
+   * Listing, creating in, copying into and moving into apply only to a folder. Every other capability applies to a folder and to every artifact type. None applies to a
+   * user, a group or a category.
    */
   @ParameterizedTest
   @EnumSource(ResourceCapability.class)
@@ -239,10 +238,13 @@ class ResourcePermissionModelTest {
     Set<ResourceCapability> folderOnly = Set.of(ResourceCapability.LIST_FOLDER_CONTENTS,
         ResourceCapability.CREATE_IN_FOLDER, ResourceCapability.COPY_INTO_FOLDER,
         ResourceCapability.MOVE_INTO_FOLDER);
-    Set<CedarResourceType> expected = folderOnly.contains(capability)
-        ? Set.of(CedarResourceType.FOLDER)
-        : Set.of(CedarResourceType.FOLDER, CedarResourceType.FIELD, CedarResourceType.ELEMENT,
-            CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE);
+    Set<CedarResourceType> expected;
+    if (folderOnly.contains(capability)) {
+      expected = Set.of(CedarResourceType.FOLDER);
+    } else {
+      expected = Set.of(CedarResourceType.FOLDER, CedarResourceType.FIELD, CedarResourceType.ELEMENT,
+          CedarResourceType.TEMPLATE, CedarResourceType.INSTANCE, CedarResourceType.VALUE_CONSTRAINT);
+    }
 
     assertEquals(expected, capability.getSupportedResourceTypes());
     for (CedarResourceType type : CedarResourceType.values()) {
@@ -372,6 +374,8 @@ class ResourcePermissionModelTest {
     }
     addAuthorityRows(rows, CedarResourceType.FOLDER, noCapabilities, folderViewer, folderEditor,
         folderManager, folderOwner);
+    addAuthorityRows(rows, CedarResourceType.VALUE_CONSTRAINT, noCapabilities, artifactViewer, artifactEditor,
+        artifactManager, artifactOwner);
     return rows.build();
   }
 
@@ -404,7 +408,8 @@ class ResourcePermissionModelTest {
     Stream.Builder<Arguments> rows = Stream.builder();
     for (CedarResourceType resourceType : List.of(
         CedarResourceType.TEMPLATE, CedarResourceType.ELEMENT,
-        CedarResourceType.FIELD, CedarResourceType.INSTANCE, CedarResourceType.FOLDER)) {
+        CedarResourceType.FIELD, CedarResourceType.INSTANCE, CedarResourceType.FOLDER,
+        CedarResourceType.VALUE_CONSTRAINT)) {
       for (ResourceRole role : ResourceRole.values()) {
         addActionRows(rows, resourceType, role, false);
       }
@@ -620,6 +625,26 @@ class ResourcePermissionModelTest {
         Arguments.of(folder, true, false, grants, Set.of()),
         Arguments.of(folder, true, false, all, protectedFolderAll),
         Arguments.of(folder, true, true, all, protectedFolderAll));
+  }
+
+  @Test
+  void administrativePermissionsGiveAValueConstraintFieldEquivalentOpenView() {
+    CedarUser administrator = userWithPermissions(
+        CedarPermission.READ_NOT_READABLE_NODE,
+        CedarPermission.WRITE_NOT_WRITABLE_NODE,
+        CedarPermission.UPDATE_PERMISSION_NOT_WRITABLE_NODE);
+
+    Set<ResourceCapability> capabilities = ResourceCapabilityPolicy.evaluate(new ResourceAuthority(null, false),
+        ResourceAccessContext.ordinary(CedarResourceType.VALUE_CONSTRAINT), administrator);
+
+    assertEquals(Set.of(
+        ResourceCapability.READ_RESOURCE,
+        ResourceCapability.UPDATE_RESOURCE,
+        ResourceCapability.DELETE_RESOURCE,
+        ResourceCapability.MOVE_RESOURCE,
+        ResourceCapability.MANAGE_GRANTS, ResourceCapability.MANAGE_OPENVIEW), capabilities);
+    assertEquals(Set.of(ResourceAction.COPY_FROM_RESOURCE, ResourceAction.ENABLE_OPENVIEW),
+        ResourceActionPolicy.evaluate(CedarResourceType.VALUE_CONSTRAINT, capabilities, false));
   }
 
   @ParameterizedTest
