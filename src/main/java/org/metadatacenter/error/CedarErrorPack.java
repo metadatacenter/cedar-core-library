@@ -1,5 +1,6 @@
 package org.metadatacenter.error;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.jspecify.annotations.Nullable;
 import org.metadatacenter.http.CedarResponseStatus;
 import org.metadatacenter.operation.CedarOperationDescriptor;
@@ -244,6 +245,7 @@ public class CedarErrorPack {
     return this;
   }
 
+  @JsonIgnore
   public @Nullable Exception getOriginalException() {
     return originalException;
   }

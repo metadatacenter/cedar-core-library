@@ -78,4 +78,22 @@ class CedarErrorPackSerializationTest {
     assertEquals("jdbc:mysql://db.internal:3306 refused the connection",
         original.getSourceException().getCauses().get(0).getMessage());
   }
+
+  @Test
+  @DisplayName("Self-referential source exceptions serialize cleanly via sourceException without cycling")
+  void selfReferentialOriginalExceptionSerializesWithoutCycle() throws Exception {
+    Exception cyclic = new RuntimeException("query too complex") {
+      @SuppressWarnings("unused")
+      public Throwable getRootCause() {
+        return this;
+      }
+    };
+    CedarErrorPack pack = new CedarErrorPack()
+        .status(CedarResponseStatus.BAD_REQUEST)
+        .message("Invalid search query")
+        .sourceException(cyclic);
+    JsonNode rendered = serialize(pack);
+    assertNull(rendered.get("originalException"), "raw originalException must not be serialized");
+    assertEquals("query too complex", rendered.path("sourceException").path("message").asText());
+  }
 }
