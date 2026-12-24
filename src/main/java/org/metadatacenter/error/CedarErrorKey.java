@@ -140,6 +140,8 @@ public enum CedarErrorKey {
   CATEGORY_CAN_NOT_BE_DELETED("categoryCanNotBeDeleted"),
   ROOT_CATEGORY_CAN_NOT_BE_DELETED("rootCategoryCanNotBeDeleted"),
   UNABLE_TO_ATTACH_CATEGORY("unableToAttachCategory"),
+  CATEGORY_NOT_ATTACHABLE("categoryNotAttachable"),
+  CATEGORY_HIERARCHY_CONFLICT("categoryHierarchyConflict"),
   UNABLE_TO_DETACH_CATEGORY("unableToDetachCategory"),
   NO_CATEGORIES_WERE_ATTACHED("noCategoriesWereAttached"),
 

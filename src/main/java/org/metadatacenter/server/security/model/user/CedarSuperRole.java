@@ -9,7 +9,10 @@ public enum CedarSuperRole {
   BUILT_IN_ADMIN("builtInAdmin"),
   // Read access to the Monitor and nothing else, held alongside NORMAL: before it, reading the
   // Monitor meant holding every administrative role.
-  MONITOR_VIEWER("monitorViewer");
+  MONITOR_VIEWER("monitorViewer"),
+  // Category administration in the browser and nothing else, held alongside NORMAL: lets named
+  // human accounts create top-level roots and manage categories without holding every admin role.
+  CATEGORY_ADMIN("categoryAdmin");
 
   private final String value;
 
