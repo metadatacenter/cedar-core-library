@@ -30,9 +30,6 @@ public final class CategoryCapabilityPolicy {
     if (context.root()) {
       capabilities.removeAll(ROOT_RESTRICTIONS);
     }
-    if (!context.attachable()) {
-      capabilities.remove(ATTACH_CATEGORY);
-    }
     return Collections.unmodifiableSet(capabilities);
   }
 

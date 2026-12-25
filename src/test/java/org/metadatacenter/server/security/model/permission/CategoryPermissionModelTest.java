@@ -173,23 +173,6 @@ class CategoryPermissionModelTest {
   }
 
   @Test
-  void nonAttachableCategoryBlocksAttachEvenForOwnerAndAdministratorWhileKeepingDetachAndManagement() {
-    CedarUser administrator = userWithPermissions(
-        CedarPermission.WRITE_NOT_WRITABLE_CATEGORY,
-        CedarPermission.UPDATE_PERMISSION_NOT_WRITABLE_CATEGORY);
-    Set<CategoryCapability> capabilities = CategoryCapabilityPolicy.evaluate(
-        new CategoryAuthority(CategoryRole.MANAGER, true), new CategoryAccessContext(false, false), administrator);
-
-    assertFalse(capabilities.contains(CategoryCapability.ATTACH_CATEGORY));
-    assertTrue(capabilities.contains(CategoryCapability.DETACH_CATEGORY));
-    assertTrue(capabilities.contains(CategoryCapability.UPDATE_CATEGORY));
-    assertTrue(capabilities.contains(CategoryCapability.CREATE_CHILD_CATEGORY));
-    assertTrue(capabilities.contains(CategoryCapability.DELETE_CATEGORY));
-    assertTrue(capabilities.contains(CategoryCapability.MANAGE_GRANTS));
-    assertTrue(capabilities.contains(CategoryCapability.TRANSFER_OWNERSHIP));
-  }
-
-  @Test
   void categoryAdminSuperRoleRoundTripsByValue() {
     assertEquals(org.metadatacenter.server.security.model.user.CedarSuperRole.CATEGORY_ADMIN,
         org.metadatacenter.server.security.model.user.CedarSuperRole.forValue("categoryAdmin"));
