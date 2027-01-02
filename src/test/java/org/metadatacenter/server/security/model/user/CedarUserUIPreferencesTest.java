@@ -121,6 +121,7 @@ public class CedarUserUIPreferencesTest {
       Assertions.assertEquals(SortDirection.ASC, workspace.getSortDirection());
       Assertions.assertFalse(workspace.isFoldersFirst());
       Assertions.assertEquals(ViewMode.GRID, workspace.getViewMode());
+      Assertions.assertTrue(workspace.getFilters().isEmpty());
     }
   }
 
@@ -144,6 +145,20 @@ public class CedarUserUIPreferencesTest {
     String stored = JsonMapper.STRICT_MAPPER.writeValueAsString(preferences);
     Assertions.assertTrue(stored.contains("\"modifiedAfter\":\"2026-01-31\""), stored);
     Assertions.assertEquals(stored, JsonMapper.STRICT_MAPPER.writeValueAsString(asStoredInTheGraph(stored)));
+  }
+
+  @Test
+  public void theWorkspaceFiltersReadBackInTheOrderTheyWereSet() throws Exception {
+    CedarUserUIPreferences preferences = asStoredInTheGraph("{\"workspace\":{\"filters\":{"
+        + "\"publication_status\":\"draft\",\"owned_by\":\"me\",\"answer\":\"Female|Male\"}}}");
+
+    Assertions.assertEquals(List.of("publication_status", "owned_by", "answer"),
+        List.copyOf(preferences.getWorkspace().getFilters().keySet()));
+    Assertions.assertEquals("Female|Male", preferences.getWorkspace().getFilters().get("answer"));
+    String stored = JsonMapper.STRICT_MAPPER.writeValueAsString(preferences);
+    Assertions.assertEquals(stored, JsonMapper.STRICT_MAPPER.writeValueAsString(asStoredInTheGraph(stored)));
+
+    Assertions.assertTrue(asStoredInTheGraph("{\"workspace\":{\"filters\":null}}").getWorkspace().getFilters().isEmpty());
   }
 
   @Test

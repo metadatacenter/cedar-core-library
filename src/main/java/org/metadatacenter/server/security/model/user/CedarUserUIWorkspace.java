@@ -10,7 +10,9 @@ import org.metadatacenter.model.CedarResourceType;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * How the Workspace lists a folder, a search or a shared view: which artifacts it shows, in what
@@ -37,6 +39,12 @@ public class CedarUserUIWorkspace {
 
   @Schema(nullable = true)
   private @Nullable LocalDate modifiedBefore;
+
+  // The filters the Workspace adds from its More filters menu, in the order the user set them. Each is
+  // the query parameter that carries it in the Workspace's address, with its value.
+  @Schema(description = "The other filters of the listing, in the order they were set, each keyed by the "
+      + "query parameter of the Workspace address that carries it")
+  private Map<String, String> filters = new LinkedHashMap<>();
 
   private ResourceVersionFilter version = ResourceVersionFilter.ALL;
 
@@ -81,6 +89,16 @@ public class CedarUserUIWorkspace {
 
   public void setModifiedBefore(@Nullable LocalDate modifiedBefore) {
     this.modifiedBefore = modifiedBefore;
+  }
+
+  public Map<String, String> getFilters() {
+    return filters;
+  }
+
+  // A record stored before these filters existed holds none of them.
+  @JsonSetter(nulls = Nulls.SKIP, contentNulls = Nulls.SKIP)
+  public void setFilters(Map<String, String> filters) {
+    this.filters = filters;
   }
 
   public ResourceVersionFilter getVersion() {
