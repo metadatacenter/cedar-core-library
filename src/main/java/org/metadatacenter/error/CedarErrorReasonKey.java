@@ -64,7 +64,6 @@ public enum CedarErrorReasonKey {
   PUBLISHED_STATUS_REQUIRED("publishedStatusRequired"),
   REFERENCE_CHECK_UNAVAILABLE("referenceCheckUnavailable"),
   REFERENCE_OPERAND_COPY_UNAVAILABLE("referenceOperandCopyUnavailable"),
-  REJECTED_ALIAS("rejected-alias"),
   ROUND_TRIP_FAILED("roundTripFailed"),
   SNAPSHOT_MISMATCH("snapshot-mismatch"),
   SUCCESSOR_EXISTS("successorExists"),
